@@ -48,7 +48,6 @@ string_option(SAVITAR_URL "Savitar Git Url" "https://code.alephobjects.com/sourc
 string_option(CURA_URL "Cura Git Url" "https://code.alephobjects.com/source/cura-lulzbot.git")
 string_option(CURAENGINE_URL "CuraEngine Git Url" "https://code.alephobjects.com/source/curaengine-lulzbot.git")
 string_option(URANIUM_URL "Uranium Git Url" "https://code.alephobjects.com/diffusion/U/uranium.git")
-string_option(CURA_POSTPROCESSING_URL "PostProcessing Url" "https://code.alephobjects.com/source/cura-lulzbot-postprocessing.git")
 string_option(CURA_BINARY_URL "Binary Data Url" "https://code.alephobjects.com/diffusion/CBD/cura-binary-data.git")
 
 if(WIN32)
@@ -112,7 +111,6 @@ set(CURA_TAG_OR_BRANCH ${TAG_OR_BRANCH} CACHE STRING "The name of the Cura tag o
 set(URANIUM_TAG_OR_BRANCH ${TAG_OR_BRANCH} CACHE STRING "The name of the Uranium tag or branch to build")
 set(CURA_ENGINE_TAG_OR_BRANCH ${TAG_OR_BRANCH} CACHE STRING "The name of the CuraEngine tag or branch to build")
 set(CURA_BINARY_TAG_OR_BRANCH ${TAG_OR_BRANCH} CACHE STRING "The name of the Cura Binary Data tag or branch to build")
-set(CURA_POSTPROCESSING_TAG_OR_BRANCH ${TAG_OR_BRANCH} CACHE STRING "The name of the Cura Post Processing Plugin tag or branch to build")
 set(ARCUS_TAG_OR_BRANCH ${TAG_OR_BRANCH} CACHE STRING "The name of the Arcus tag or branch to build")
 
 
@@ -1146,13 +1144,6 @@ ExternalProject_Add(Uranium
     CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=${EXTERNALPROJECT_INSTALL_PREFIX} -DMINIMUM_PYTHON_VERSION=${PYTHON_VERSION_STRING}
 )
 
-ExternalProject_Add(Cura-PostProcessing
-    DEPENDS Python Uranium Savitar
-    GIT_REPOSITORY ${CURA_POSTPROCESSING_URL}
-    GIT_TAG origin/${CURA_POSTPROCESSING_TAG_OR_BRANCH}
-    CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=${EXTERNALPROJECT_INSTALL_PREFIX}
-)
-
 ExternalProject_Add(cura-binary-data
     DEPENDS Python Uranium Savitar
     GIT_REPOSITORY ${CURA_BINARY_URL}
@@ -1160,15 +1151,8 @@ ExternalProject_Add(cura-binary-data
     CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=${EXTERNALPROJECT_INSTALL_PREFIX} ${EXTRA_CBD_ARGS}
 )
 
-# ExternalProject_Add(fdm_materials
-#    DEPENDS Python Uranium Savitar
-#    GIT_REPOSITORY https://github.com/ultimaker/fdm_materials
-#    GIT_TAG origin/${TAG_OR_BRANCH}
-#    CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=${EXTERNALPROJECT_INSTALL_PREFIX}
-# )
-
 ExternalProject_Add(Cura
-    DEPENDS Uranium CuraEngine Savitar NumpySTL PythonTyping PySerial PythonZeroconf Scipy Numpy PythonNetifaces cura-binary-data Cura-PostProcessing PythonSix
+    DEPENDS Uranium CuraEngine Savitar NumpySTL PythonTyping PySerial PythonZeroconf Scipy Numpy PythonNetifaces cura-binary-data PythonSix
     GIT_REPOSITORY ${CURA_URL}
     GIT_TAG origin/${CURA_TAG_OR_BRANCH}
     CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=${EXTERNALPROJECT_INSTALL_PREFIX} -DMINIMUM_PYTHON_VERSION=${PYTHON_VERSION_STRING} -DURANIUM_SCRIPTS_DIR= -DCURA_VERSION=${CURA_VERSION} -DCMAKE_MODULE_PATH=${EXTERNALPROJECT_INSTALL_PREFIX}/share/cmake-${CMAKE_MAJOR_VERSION}.${CMAKE_MINOR_VERSION}/Modules/

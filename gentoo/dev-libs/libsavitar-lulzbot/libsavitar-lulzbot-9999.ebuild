@@ -1,6 +1,9 @@
+# Copyright 1999-2017 Gentoo Foundation
+# Distributed under the terms of the GNU General Public License v2
+
 EAPI=6
 
-PYTHON_COMPAT=( python3_4 python3_5 )
+PYTHON_COMPAT=( python3_{4,5,6} )
 inherit cmake-utils python-single-r1 git-r3
 
 DESCRIPTION="libSavitar is a c++ implementation of 3mf loading with SIP python bindings"
@@ -13,7 +16,6 @@ SLOT="0/2"
 IUSE="python static-libs"
 KEYWORDS="~amd64 ~x86"
 
-# >=dev-libs/protobuf-3:=
 RDEPEND="${PYTHON_DEPS}
 	dev-python/sip[${PYTHON_USEDEP}]
 	>=dev-python/protobuf-python-3:*[${PYTHON_USEDEP}]"

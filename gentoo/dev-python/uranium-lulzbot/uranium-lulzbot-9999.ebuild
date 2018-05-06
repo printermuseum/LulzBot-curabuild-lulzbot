@@ -1,6 +1,9 @@
+# Copyright 1999-2017 Gentoo Foundation
+# Distributed under the terms of the GNU General Public License v2
+
 EAPI=6
 
-PYTHON_COMPAT=( python3_{4,5} )
+PYTHON_COMPAT=( python3_{4,5,6} )
 inherit cmake-utils git-r3 python-single-r1
 
 DESCRIPTION="A Python framework for building 3D printing related applications"
@@ -15,7 +18,7 @@ KEYWORDS="~amd64 ~x86"
 IUSE="doc test"
 
 RDEPEND="${PYTHON_DEPS}
-	~dev-libs/libarcus-${PV}:*[${PYTHON_USEDEP}]
+	~dev-libs/libarcus-lulzbot-${PV}:*[${PYTHON_USEDEP}]
 	dev-python/PyQt5[${PYTHON_USEDEP},declarative,network,svg]
 	dev-python/numpy[${PYTHON_USEDEP}]
 	dev-qt/qtdeclarative:5

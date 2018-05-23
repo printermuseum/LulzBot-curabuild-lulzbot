@@ -143,7 +143,7 @@ unset(CURA_PATCH_VERSION CACHE)
 if(DEFINED ENV{CURA_PATCH_VERSION})
     set(CURA_PATCH_VERSION $ENV{CURA_PATCH_VERSION} CACHE STRING "Cura Patch Version" FORCE)
 else()
-    set(CURA_PATCH_VERSION "21" CACHE STRING "Cura Patch Version")
+    set(CURA_PATCH_VERSION "22" CACHE STRING "Cura Patch Version")
 endif()
 unset(CURA_EXTRA_VERSION CACHE)
 if(DEFINED ENV{CURA_EXTRA_VERSION})
@@ -680,30 +680,6 @@ else()
         DEPENDS Python PythonPackaging PythonSix PyParsing PythonAppDirs
     )
 endif()
-
-# if(BUILD_PYTHON_UTILS)
-#    set(build_python_utils ${PYTHON_EXECUTABLE} setup.py build)
-#    set(install_python_utils ${PYTHON_EXECUTABLE} setup.py install ${python_install} --verbose --single-version-externally-managed)
-#    if(BUILD_OS_WINDOWS)
-#       string(REPLACE "/" "\\" install_python_utils "${install_python_utils}")
-#    endif()
-#    message(STATUS "---> PythonUtils Build: ${build_python_utils}")
-#    message(STATUS "---> PythonUtils Install: ${install_python_utils}")
-#    ExternalProject_Add(PythonUtils
-#        DEPENDS Python PythonSetupTools
-#        GIT_REPOSITORY https://github.com/WoLpH/python-utils.git
-#        GIT_TAG origin/master
-#        CONFIGURE_COMMAND ""
-#        BUILD_COMMAND ${build_python_utils}
-#        INSTALL_COMMAND ${install_python_utils}
-#        BUILD_IN_SOURCE 1
-#    )
-#else()
-#    message(STATUS "---> System PythonUtils will be used")
-#    add_custom_target(PythonUtils
-#        DEPENDS Python PythonSetupTools
-#    )
-#endif()
 
 if(BUILD_NETIFACES)
     set(build_python_netifaces ${PYTHON_EXECUTABLE} setup.py build)

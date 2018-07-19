@@ -18,7 +18,8 @@ KEYWORDS="~amd64 ~x86"
 
 RDEPEND="${PYTHON_DEPS}
 	dev-python/sip[${PYTHON_USEDEP}]
-	>=dev-python/protobuf-python-3:*[${PYTHON_USEDEP}]"
+	>=dev-python/protobuf-python-3:*[${PYTHON_USEDEP}]
+	dev-libs/pugixml"
 DEPEND="${RDEPEND}"
 REQUIRED_USE="python? ( ${PYTHON_REQUIRED_USE} )"
 
@@ -30,6 +31,7 @@ src_configure() {
 	local mycmakeargs=(
 		-DBUILD_PYTHON=$(usex python ON OFF)
 		-DBUILD_STATIC=$(usex static-libs ON OFF)
+		-DBUILD_PUGIXML=OFF
 	)
 	use python && mycmakeargs+=( -DPYTHON_SITE_PACKAGES_DIR="$(python_get_sitedir)" )
 	cmake-utils_src_configure

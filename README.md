@@ -131,9 +131,8 @@ Before make package - copy arduino to cura-build/
 cura-build can build Ubuntu/Debian packages of Cura.
 
 * For Stretch (needed for initial setup):
-```shell
+```
 apt-get install libsm-dev libxi-dev libfontconfig1-dev libbsd-dev libxdmcp-dev libxcb1-dev libgl1-mesa-dev libgcrypt20-dev liblz4-dev liblzma-dev libselinux1-dev libsystemd-dev libdbus-1-dev libstdc++-6-dev libglib2.0-dev libc6-dev libssl1.0-dev libtinfo-dev libreadline-dev libharfbuzz-dev libxkbcommon-dev gfortran gcc uuid-dev git wget curl cmake build-essential
-
 
 git clone https://code.alephobjects.com/source/Cura2build.git
 
@@ -145,12 +144,13 @@ mkdir build
 ```
 
 * One then can run CuraLE directly from build:
-```shell
-cd build/dist; ./cura-lulzbot
+```
+cd build/dist
+cd ../dist; LD_LIBRARY_PATH=`pwd` ./cura-lulzbot
 ```
 
 * In order to rebuild just re-run
-```shell
+```
 ./build_deb_package.sh
 ```
 

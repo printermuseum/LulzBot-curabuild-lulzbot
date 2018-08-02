@@ -891,7 +891,7 @@ else()
     if(BUILD_OS_WIN32)
         add_custom_target(Numpy
             DEPENDS Python OpenBLAS Sip Cython PythonSetupTools PythonNose
-            COMMAND ${PYTHON_EXECUTABLE} -m pip install --target=${PYTHONPATH} http://software.ultimaker.com/cura-binary-dependencies/numpy-1.11.3+mkl-cp35-cp35m-win32.whl
+            COMMAND ${PYTHON_EXECUTABLE} -m pip install --target=${PYTHONPATH} http://download.lulzbot.com/Software/Cura2/build-resources/numpy-1.11.3+mkl-cp35-cp35m-win32.whl
             COMMENT "Installing NumPy"
         )
     else()
@@ -945,7 +945,7 @@ elseif(NOT BUILD_SCIPY_LITE)
     if(BUILD_OS_WIN32)
         add_custom_target(Scipy
             DEPENDS Python Numpy PythonSix PythonPackaging
-            COMMAND ${PYTHON_EXECUTABLE} -m pip install --target=${PYTHONPATH} http://software.ultimaker.com/cura-binary-dependencies/scipy-0.19.0-cp35-cp35m-win32.whl
+            COMMAND ${PYTHON_EXECUTABLE} -m pip install --target=${PYTHONPATH} http://download.lulzbot.com/Software/Cura2/build-resources/scipy-0.19.0-cp35-cp35m-win32.whl
             COMMENT "Installing SciPy"
         )
     else()

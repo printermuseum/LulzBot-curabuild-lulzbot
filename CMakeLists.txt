@@ -1428,70 +1428,102 @@ string(REPLACE ";" "," RPM_REQUIRES "${RPM_REQUIRES}")
 set(CPACK_RPM_PACKAGE_REQUIRES ${RPM_REQUIRES})
 set(CPACK_RPM_PACKAGE_RELOCATABLE OFF)
 
-set(DEB_DEPENDS
-#    "python3 (>= ${MINIMUM_PYTHON_VERSION})"
-    "libice6"
-    "libsm6"
-    "libxi6"
-    "libfreetype6"
-    "libfontconfig1"
-    "libbsd0"
-    "libdrm2"
-    "libxxf86vm1"
-    "libxdmcp6"
-    "libxau6"
-    "libx11-6"
-    "libx11-xcb1"
-    "libxfixes3"
-    "libxdamage1"
-    "libxext6"
-    "libglapi-mesa"
-    "libxshmfence1"
-    "libxcb-dri2-0"
-    "libxcb-glx0"
-    "libxcb-sync1"
-    "libxcb-present0"
-    "libxcb-dri3-0"
-    "libxcb1"
-    "libexpat1"
-    "libgl1-mesa-glx"
-    "libgpg-error0"
-    "libgcrypt20"
-    "liblz4-1"
-    "liblzma5"
-    "libselinux1"
-    "libsystemd0"
-    "libdbus-1-3"
-    "libpcre3"
-    "libstdc++6"
-    "libglib2.0-0"
-    "lib64z1 | zlib1g"
-    "libgcc1"
-    "libquadmath0"
-    "libc6"
-    "libgomp1"
-    "libssl1.0.2 | libssl1.0.0"
-    "libtinfo5"
-    "libreadline6 | libreadline7"
-    "libharfbuzz0b"
-    "libgfortran3"
-    "libpng16-16 | libpng12-0"
-    "libuuid1"
-    "libselinux1"
-)
-string(REPLACE ";" "," DEB_DEPENDS "${DEB_DEPENDS}")
-set(CPACK_DEBIAN_PACKAGE_DEPENDS ${DEB_DEPENDS})
+if (BUILD_OS_LINUX)
 
-# set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE amd64)
-if(CMAKE_SYSTEM_PROCESSOR MATCHES "i.86")
-	message(STATUS "Building Architecture is 32bit")
-	set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE "i386")
-elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64")
-	message(STATUS "Building Architecture is 64bit")
-	set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE "amd64")
-else()
-	message(STATUS "The architecture is unkown, assuming 64bit")
-	set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE "amd64")
+    EXECUTE_PROCESS (COMMAND lsb_release -cs
+        OUTPUT_VARIABLE DEBIAN_REPO_CODENAME
+        ERROR_VARIABLE DEBIAN_REPO_CODENAME
+        RESULT_VARIABLE _result)
+    if (_result)
+        set(DEBIAN_REPO_CODENAME "unknown")
+    else()
+        STRING (REGEX REPLACE "^[^:]*:" "" DEBIAN_REPO_CODENAME "${DEBIAN_REPO_CODENAME}")
+        STRING (TOLOWER "${DEBIAN_REPO_CODENAME}" DEBIAN_REPO_CODENAME)
+    endif()
+
+    set(DEB_DEPENDS
+        "libice6"
+        "libsm6"
+        "libxi6"
+        "libfreetype6"
+        "libfontconfig1"
+        "libbsd0"
+        "libdrm2"
+        "libxxf86vm1"
+        "libxdmcp6"
+        "libxau6"
+        "libx11-6"
+        "libx11-xcb1"
+        "libxfixes3"
+        "libxdamage1"
+        "libxext6"
+        "libglapi-mesa"
+        "libxshmfence1"
+        "libxcb-dri2-0"
+        "libxcb-glx0"
+        "libxcb-sync1"
+        "libxcb-present0"
+        "libxcb-dri3-0"
+        "libxcb1"
+        "libexpat1"
+        "libgl1-mesa-glx"
+        "libgpg-error0"
+        "libgcrypt20"
+        "liblz4-1"
+        "liblzma5"
+        "libselinux1"
+        "libsystemd0"
+        "libdbus-1-3"
+        "libpcre3"
+        "libstdc++6"
+        "libglib2.0-0"
+        "lib64z1 | zlib1g"
+        "libgcc1"
+        "libquadmath0"
+        "libc6"
+        "libgomp1"
+        "libtinfo5"
+        "libharfbuzz0b"
+        "libuuid1"
+        "libselinux1"
+    )
+    if (DEBIAN_REPO_CODENAME MATCHES "jessie")
+        message(STATUS "Building JESSIE debian package")
+        list(APPEND DEB_DEPENDS "libssl1.0.0")
+        list(APPEND DEB_DEPENDS "libpng12-0")
+        list(APPEND DEB_DEPENDS "libgfortran3")
+        list(APPEND DEB_DEPENDS "libreadline6")
+    elseif(DEBIAN_REPO_CODENAME MATCHES "stretch")
+        message(STATUS "Building STRETCH debian package")
+        list(APPEND DEB_DEPENDS "libssl1.0.0")
+        list(APPEND DEB_DEPENDS "libpng16-16")
+        list(APPEND DEB_DEPENDS "libgfortran3")
+        list(APPEND DEB_DEPENDS "libreadline7")
+    elseif(DEBIAN_REPO_CODENAME MATCHES "buster")
+        message(STATUS "Building BUSTER debian package")
+        list(APPEND DEB_DEPENDS "libssl1.0.2")
+        list(APPEND DEB_DEPENDS "libpng16-16")
+        list(APPEND DEB_DEPENDS "libgfortran5")
+        list(APPEND DEB_DEPENDS "libreadline7")
+    else()
+        message(STATUS "Build codename ${DEBIAN_REPO_CODENAME} is unknown, not adding some packages to dependencies.")
+    endif()
+
+    string(REPLACE ";" "," DEB_DEPENDS "${DEB_DEPENDS}")
+    set(CPACK_DEBIAN_PACKAGE_DEPENDS ${DEB_DEPENDS})
+
+    # set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE amd64)
+    if(CMAKE_SYSTEM_PROCESSOR MATCHES "i.86")
+        message(STATUS "Building Architecture is 32bit")
+        set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE "i386")
+    elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64")
+        message(STATUS "Building Architecture is 64bit")
+        set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE "amd64")
+    else()
+        message(STATUS "The architecture is unkown, assuming 64bit")
+        set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE "amd64")
+    endif()
+
 endif()
 
 set(CPACK_NSIS_ENABLE_UNINSTALL_BEFORE_INSTALL ON)

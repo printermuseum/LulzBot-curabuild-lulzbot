@@ -27,7 +27,8 @@ PLIST = {
             "CFBundleTypeRole": "Viewer",
             "CFBundleTypeName": "Model Files"
         }
-    ]
+    ],
+    "NSAppSleepDisabled": True
 }
 
 OPTIONS = {

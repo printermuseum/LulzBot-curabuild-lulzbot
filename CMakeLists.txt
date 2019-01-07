@@ -236,7 +236,7 @@ if(BUILD_PYTHON)
             ${pythonpatch_destination_path}\\patch.exe )
 
         ExternalProject_Add(PythonPatch
-            URL https://downloads.sourceforge.net/project/gnuwin32/patch/2.5.9-7/patch-2.5.9-7-bin.zip
+            URL https://download.lulzbot.com/Software/Cura2/build-resources/patch-2.5.9-7-bin.zip
             CONFIGURE_COMMAND ${pythonpatch_configure_command}
             BUILD_COMMAND ""
             INSTALL_COMMAND ""
@@ -277,7 +277,7 @@ if(BUILD_PYTHON)
 
       # Download python itself and place it into the right spot
             file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/inst/${PYTHON_SITE_PACKAGES_DIR})
-            set(_download_link "http://www.python.org/ftp/python/${PYTHON_VERSION_STRING}/Python-${PYTHON_VERSION_STRING}.tgz")
+            set(_download_link "https://download.lulzbot.com/Software/Cura2/build-resources/Python-${PYTHON_VERSION_STRING}.tgz")
             get_filename_component(_filename ${_download_link} NAME)
             if (BUILD_OS_WINDOWS)
                 set(_archive_filepath ${CMAKE_BINARY_DIR}\\Python-prefix\\src\\${_filename})
@@ -345,10 +345,9 @@ if(BUILD_PYTHON)
         set( python_configure_patch_command)
       endif()
       ExternalProject_Add(Python
-          URL https://www.python.org/ftp/python/${PYTHON_VERSION_STRING}/Python-${PYTHON_VERSION_STRING}.tgz
+          URL https://download.lulzbot.com/Software/Cura2/build-resources/Python-${PYTHON_VERSION_STRING}.tgz
 #          PATCH_COMMAND ${python_patch_command}
           CONFIGURE_COMMAND ${python_configure_command} ${python_configure_patch_command}
-
           BUILD_IN_SOURCE 1
       )
    endif()
@@ -530,7 +529,7 @@ if(BUILD_SIP)
     message(STATUS "---> SIP command: ${sip_command}")
     ExternalProject_Add(Sip
         DEPENDS Python
-        URL http://downloads.sourceforge.net/project/pyqt/sip/sip-${SIP_VERSION_STR}/sip-${SIP_VERSION_STR}.zip
+        URL https://download.lulzbot.com/Software/Cura2/build-resources/sip-${SIP_VERSION_STR}.zip
         CONFIGURE_COMMAND ${sip_command}
         BUILD_IN_SOURCE 1
     )
@@ -578,7 +577,8 @@ if(BUILD_PYTHONSIX)
     message(STATUS "---> PythonSix Install: ${install_python_six}")
     ExternalProject_Add(PythonSix
         DEPENDS Python
-        URL https://pypi.python.org/packages/b3/b2/238e2590826bfdd113244a40d9d3eb26918bd798fc187e2360a8367068db/six-1.10.0.tar.gz
+        GIT_REPOSITORY https://code.alephobjects.com/source/six/
+        GIT_TAG c3ec058bf8c4d6329224eac53366c8e9ce511417
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_python_six}
         INSTALL_COMMAND ${install_python_six}
@@ -597,9 +597,12 @@ if(BUILD_PYPARSING)
     set(install_pyparsing ${PYTHON_EXECUTABLE} setup.py install ${python_install} --verbose )
     message(STATUS "---> PyParsing Build: ${build_pyparsing}")
     message(STATUS "---> PyParsing Install: ${install_pyparsing}")
+    # XXX Needs to cd to src subdirectory in git archive
+    #   GIT_REPOSITORY https://code.alephobjects.com/source/pyparsing/
+    #   GIT_TAG d7b0aa17d3a300cb64b5796b681eb63e856247a8
     ExternalProject_Add(PyParsing
         DEPENDS Python
-        URL https://downloads.sourceforge.net/project/pyparsing/pyparsing/pyparsing-2.2.0/pyparsing-2.2.0.tar.gz
+        URL https://download.lulzbot.com/Software/Cura2/build-resources/pyparsing-2.2.0.tar.gz
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_pyparsing}
         INSTALL_COMMAND ${install_pyparsing}
@@ -624,7 +627,7 @@ if(BUILD_PYTHON_PACKAGING)
     message(STATUS "---> PythonPackaging Install: ${install_python_packaging}")
     ExternalProject_Add(PythonPackaging
         DEPENDS Python PythonSix PyParsing
-        GIT_REPOSITORY git://github.com/pypa/packaging.git
+        GIT_REPOSITORY https://code.alephobjects.com/source/packaging/
         GIT_TAG 79c84ead5177939a9ac93b3532b4a7c15babaffd
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_python_packaging}
@@ -646,7 +649,7 @@ if(BUILD_APPDIRS)
     message(STATUS "---> PythonAppDirs Install: ${install_python_appdirs}")
     ExternalProject_Add(PythonAppDirs
         DEPENDS Python
-	GIT_REPOSITORY git://github.com/ActiveState/appdirs.git
+	GIT_REPOSITORY https://code.alephobjects.com/source/appdirs/
         GIT_TAG 859eac40ac7d0b5f3260068c4810d027012f0488
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_python_appdirs}
@@ -667,7 +670,7 @@ if(BUILD_PYTHON_SETUPTOOLS)
     message(STATUS "---> PythonSetupTools Install: ${install_python_setuptools}")
     ExternalProject_Add(PythonSetupTools
         DEPENDS Python PythonPackaging PythonSix PyParsing PythonAppDirs
-        GIT_REPOSITORY git://github.com/pypa/setuptools.git
+        GIT_REPOSITORY https://code.alephobjects.com/source/setuptools/
         GIT_TAG d8e1ed570126dfc99ed7f9126df3bfc890e7005d
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_python_setuptools}
@@ -688,7 +691,8 @@ if(BUILD_NETIFACES)
     message(STATUS "---> PythonNetifaces Install: ${install_python_netifaces}")
     ExternalProject_Add(PythonNetifaces
         DEPENDS Python PythonAppDirs
-        URL https://pypi.python.org/packages/18/fa/dd13d4910aea339c0bb87d2b3838d8fd923c11869b1f6e741dbd0ff3bc00/netifaces-0.10.4.tar.gz
+        GIT_REPOSITORY https://code.alephobjects.com/source/netifaces/
+        GIT_TAG d3531a51f336e19f0dd2c54102ee79078fd16623
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_python_netifaces}
         INSTALL_COMMAND ${install_python_netifaces}
@@ -708,7 +712,7 @@ if(BUILD_ZEROCONF)
     message(STATUS "---> PythonZeroconf Install: ${install_python_zeroconf}")
     ExternalProject_Add(PythonZeroconf
         DEPENDS PythonNetifaces
-        GIT_REPOSITORY https://github.com/jstasiak/python-zeroconf
+        GIT_REPOSITORY https://code.alephobjects.com/source/python-zeroconf/
         GIT_TAG 0.17.6
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_python_zeroconf}
@@ -733,7 +737,8 @@ if ( BUILD_CYTHON )
     message(STATUS "---> Cython Install: ${install_cython}")
     ExternalProject_Add(Cython
         DEPENDS Python Sip PythonAppDirs PythonSetupTools
-        URL https://pypi.python.org/packages/b7/67/7e2a817f9e9c773ee3995c1e15204f5d01c8da71882016cac10342ef031b/Cython-0.25.2.tar.gz
+        GIT_REPOSITORY https://code.alephobjects.com/source/cython/
+        GIT_TAG c9bcf1bed3acf367d6deb0c273cf22db0f18dab2
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_cython}
         INSTALL_COMMAND ${install_cython}
@@ -784,8 +789,8 @@ if(BUILD_PYQT)
     message(STATUS "---> PyQt config: ${pyqt_command}")
     ExternalProject_Add(PyQt
         DEPENDS Python Qt Sip
-#        URL https://sourceforge.net/projects/pyqt/files/PyQt5/PyQt-5.8.1/PyQt5_gpl-5.8.1.tar.gz/download
-	URL https://sourceforge.net/projects/pyqt/files/PyQt5/PyQt-5.9/PyQt5_gpl-5.9.tar.gz/download
+        GIT_REPOSITORY https://code.alephobjects.com/source/PyQt5_gpl/
+        GIT_TAG 815193dc7c0219de561e7acb332540e784341c59
 #        PATCH_COMMAND ${pyqt_patch}
         CONFIGURE_COMMAND ${pyqt_command}
         BUILD_IN_SOURCE 1
@@ -815,7 +820,7 @@ if(BUILD_OPENBLAS)
     message(STATUS "---> OpenBLAS config: ${openblas_options}")
     ExternalProject_Add(OpenBLAS
         # URL https://github.com/xianyi/OpenBLAS/archive/v0.2.19.tar.gz
-	GIT_REPOSITORY git://github.com/xianyi/OpenBLAS.git
+	GIT_REPOSITORY https://code.alephobjects.com/source/OpenBLAS/
 	GIT_TAG 20a413e154948d8b7fc47e7a6d9f13cae98e3856
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${MAKE_EXECUTABLE} ${openblas_options}
@@ -835,7 +840,7 @@ if(BUILD_PYTHON_NOSE)
     message(STATUS "---> PythonNose Install: ${install_python_nose}")
     ExternalProject_Add(PythonNose
         DEPENDS Python PythonSetupTools
-        GIT_REPOSITORY git://github.com/nose-devs/nose.git
+        GIT_REPOSITORY https://code.alephobjects.com/source/nose/
         GIT_TAG 7c26ad1e6b7d308cafa328ad34736d34028c122a
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_python_nose}
@@ -880,7 +885,7 @@ if(BUILD_NUMPY)
         DEPENDS Python OpenBLAS Sip Cython PythonSetupTools PythonNose
         # URL http://downloads.sourceforge.net/project/numpy/NumPy/1.11.2/numpy-1.11.2.tar.gz
         # URL_MD5 03bd7927c314c43780271bf1ab795ebc
-	GIT_REPOSITORY git://github.com/numpy/numpy.git
+	GIT_REPOSITORY https://code.alephobjects.com/source/numpy/
         GIT_TAG 32776774fd6d7f0e62e68ff191b8f834a77932a4
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${envvar_numpy} ${build_numpy}
@@ -934,7 +939,7 @@ if(BUILD_SCIPY)
     ExternalProject_Add(Scipy
         DEPENDS Python Numpy PythonSix PythonPackaging
         # URL http://downloads.sourceforge.net/project/scipy/scipy/0.16.1/scipy-0.16.1.tar.gz
-	GIT_REPOSITORY git://github.com/scipy/scipy.git
+	GIT_REPOSITORY https://code.alephobjects.com/source/scipy/
 	GIT_TAG 46cbf563f5010b27017324ca66e1daffb6d21c47
         CONFIGURE_COMMAND ""
 	BUILD_COMMAND ${envvar_scipy} ${build_scipy}
@@ -964,7 +969,8 @@ if (BUILD_SCIPY_LITE)
     message(STATUS "---> PyHull Install: ${install_pyhull}")
     ExternalProject_Add(PyHull
         DEPENDS Python
-        URL https://github.com/materialsvirtuallab/pyhull/archive/v1.5.0.tar.gz
+        GIT_REPOSITORY https://code.alephobjects.com/source/pyhull/
+        GIT_TAG e1ef80c0170eeba67f9befdae8e5c627ac656596
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_pyhull}
         INSTALL_COMMAND ${install_pyhull}
@@ -994,7 +1000,8 @@ if(BUILD_PYSERIAL)
     message(STATUS "---> PySerial Install: ${install_pyserial}")
     ExternalProject_Add(PySerial
         DEPENDS Python
-        URL https://github.com/pyserial/pyserial/releases/download/v3.2.1/pyserial-3.2.1.tar.gz
+        GIT_REPOSITORY https://code.alephobjects.com/source/pyserial/
+        GIT_TAG ffb44d6d7394e2b73bfb1bb91dd69c377c0f8aa0
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_pyserial}
         INSTALL_COMMAND ${install_pyserial}
@@ -1028,6 +1035,7 @@ else()
     )
 endif()
 
+# XXX This isn't used in Python 3.5+
 if(BUILD_TYPING)
     set(build_typing ${PYTHON_EXECUTABLE} setup.py build)
     if(BUILD_OS_WINDOWS)
@@ -1039,7 +1047,7 @@ if(BUILD_TYPING)
     message(STATUS "---> PythonTyping Install: ${install_typing}")
     ExternalProject_Add(PythonTyping
 	DEPENDS Python
-	URL https://pypi.python.org/packages/17/75/3698d7992a828ad6d7be99c0a888b75ed173a9280e53dbae67326029b60e/typing-3.6.1.tar.gz
+	URL https://download.lulzbot.com/Software/Cura2/build-resources/typing-3.6.1.tar.gz
 	CONFIGURE_COMMAND ""
 	BUILD_COMMAND ${build_typing}
 	INSTALL_COMMAND ${install_typing}
@@ -1063,7 +1071,7 @@ endif()
 ExternalProject_Add(Protobuf
     # URL https://github.com/google/protobuf/archive/v3.0.0.tar.gz
     # URL_MD5 41f2934b451a82115ccc4aa1f9b156f2
-    GIT_REPOSITORY https://github.com/google/protobuf.git
+    GIT_REPOSITORY https://code.alephobjects.com/source/protobuf/
     GIT_TAG 6a4ffb2f90ef7bbd3f20f2a1db4948630ad37dc8
     CONFIGURE_COMMAND ${CMAKE_COMMAND} -DCMAKE_INSTALL_PREFIX=${EXTERNALPROJECT_INSTALL_PREFIX} -DCMAKE_INSTALL_LIBDIR=lib -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_CXX_FLAGS=${protobuf_cxx_flags} -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE} -G ${CMAKE_GENERATOR} ../Protobuf/cmake
 )
@@ -1163,7 +1171,7 @@ if(BUILD_OS_OSX)
     # For power management we'll need PyObjc packages for MACOS
     ExternalProject_Add(pyobjc-core
         DEPENDS Python
-        URL https://pypi.python.org/packages/b0/4f/93d8b4beac7b686c3f1a8f682062a9e65c87e5e45a99863ea7e4ba43813f/pyobjc-core-4.0.tar.gz
+        URL https://download.lulzbot.com/Software/Cura2/build-resources/pyobjc-core-4.0.tar.gz
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${PYTHON_EXECUTABLE} setup.py build
         INSTALL_COMMAND ${PYTHON_EXECUTABLE} setup.py install ${python_install} --verbose
@@ -1172,7 +1180,7 @@ if(BUILD_OS_OSX)
     )
     ExternalProject_Add(pyobjc-framework-cocoa
         DEPENDS Python pyobjc-core
-        URL https://pypi.python.org/packages/a7/8d/fc2b9d569ba23775724849eeed39a53665b3b1058eac00c3d3ac3a54e3cc/pyobjc-framework-Cocoa-4.0.tar.gz
+        URL https://download.lulzbot.com/Software/Cura2/build-resources/pyobjc-framework-Cocoa-4.0.tar.gz
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${PYTHON_EXECUTABLE} setup.py build
         INSTALL_COMMAND ${PYTHON_EXECUTABLE} setup.py install ${python_install} --verbose
@@ -1194,10 +1202,12 @@ if(BUILD_OS_OSX)
     #   altgraph is a fork of Istvan Albert‘s graphlib, and it used internally by both macholib and modulegraph. It contains several
     #   small feature and performance enhancements over the original graphlib.
 
+    # Mercurial (hg) repo
+    # https://code.alephobjects.com/source/py2app/
+    # 6e21535e4832
     ExternalProject_Add(Py2App
         DEPENDS Python
-        # URL https://pypi.python.org/packages/source/p/py2app/py2app-0.9.tar.gz
-        URL https://pypi.python.org/packages/d9/ff/48a8aede5e99db5983039fd0e6c54bb4c0806ef696430d2684348e78249f/py2app-0.12.tar.gz
+        URL https://download.lulzbot.com/Software/Cura2/build-resources/py2app-0.12.tar.gz
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${PYTHON_EXECUTABLE} setup.py build
         INSTALL_COMMAND ${PYTHON_EXECUTABLE} setup.py install ${python_install} --verbose
@@ -1214,7 +1224,7 @@ elseif(BUILD_OS_LINUX OR BUILD_OS_WINDOWS)
     ExternalProject_Add( cxFreeze
 	DEPENDS Python PythonAppDirs
 	# URL https://pypi.python.org/packages/d0/6d/9492644452727094543575de9846af5a2b9c764f760e2d414af7c876618c/cx_Freeze-5.0.1.tar.gz
-	GIT_REPOSITORY https://github.com/anthony-tuininga/cx_Freeze.git
+	GIT_REPOSITORY https://code.alephobjects.com/source/cx_Freeze/
         GIT_TAG ddff489431601438e61bb3f8239b9b14a61328c1
 	CONFIGURE_COMMAND ""
 	BUILD_COMMAND ${envvar_cxFreeze} ${PYTHON_EXECUTABLE} setup.py --no-user-cfg build_ext --library-dirs=${EXTERNALPROJECT_INSTALL_PREFIX}/lib

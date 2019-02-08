@@ -143,7 +143,7 @@ unset(CURA_PATCH_VERSION CACHE)
 if(DEFINED ENV{CURA_PATCH_VERSION})
     set(CURA_PATCH_VERSION $ENV{CURA_PATCH_VERSION} CACHE STRING "Cura Patch Version" FORCE)
 else()
-    set(CURA_PATCH_VERSION "4" CACHE STRING "Cura Patch Version")
+    set(CURA_PATCH_VERSION "5" CACHE STRING "Cura Patch Version")
 endif()
 unset(CURA_EXTRA_VERSION CACHE)
 if(DEFINED ENV{CURA_EXTRA_VERSION})
@@ -791,7 +791,6 @@ if(BUILD_PYQT)
         DEPENDS Python Qt Sip
         GIT_REPOSITORY https://code.alephobjects.com/source/PyQt5_gpl/
         GIT_TAG 815193dc7c0219de561e7acb332540e784341c59
-#        PATCH_COMMAND ${pyqt_patch}
         CONFIGURE_COMMAND ${pyqt_command}
         BUILD_IN_SOURCE 1
     )

@@ -1343,12 +1343,12 @@ elseif(BUILD_OS_WINDOWS)
         install(FILES ${EXTERNALPROJECT_INSTALL_PREFIX}/vcredist_x64.exe DESTINATION "." COMPONENT "vcredist")
     endif()
 
-    install(DIRECTORY ${EXTERNALPROJECT_INSTALL_PREFIX}/arduino DESTINATION "." COMPONENT "arduino")
+    install(DIRECTORY ${EXTERNALPROJECT_INSTALL_PREFIX}/drivers DESTINATION "." COMPONENT "drivers")
 
     include(CPackComponent)
     cpack_add_component(cura DISPLAY_NAME "Cura Executable and Data Files" REQUIRED)
+    cpack_add_component(drivers DISPLAY_NAME "Install RAMBo Drivers" REQUIRED)
     cpack_add_component(vcredist DISPLAY_NAME "Install Visual Studio 2015 Redistributable")
-    cpack_add_component(arduino DISPLAY_NAME "Install Arduino Drivers")
 elseif(BUILD_OS_LINUX)
     set(CPACK_GENERATOR "DEB")
 

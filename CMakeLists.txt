@@ -1349,6 +1349,13 @@ elseif(BUILD_OS_WINDOWS)
     cpack_add_component(cura DISPLAY_NAME "Cura Executable and Data Files" REQUIRED)
     cpack_add_component(drivers DISPLAY_NAME "Install RAMBo Drivers" REQUIRED)
     cpack_add_component(vcredist DISPLAY_NAME "Install Visual Studio 2015 Redistributable")
+
+    list(APPEND CPACK_NSIS_EXTRA_INSTALL_COMMANDS "\${If} \${SectionIsSelected} \${drivers}")
+    list(APPEND CPACK_NSIS_EXTRA_INSTALL_COMMANDS "ExecWait 'rundll32.exe setupapi,InstallHinfSection DefaultInstall 132 $INSTDIR\\\\drivers\\\\rambo.inf'")
+    list(APPEND CPACK_NSIS_EXTRA_INSTALL_COMMANDS "\${EndIf}")
+
+    string(REPLACE ";" "\n" CPACK_NSIS_EXTRA_INSTALL_COMMANDS "${CPACK_NSIS_EXTRA_INSTALL_COMMANDS}")
+
 elseif(BUILD_OS_LINUX)
     set(CPACK_GENERATOR "DEB")
 

@@ -392,8 +392,8 @@ endif()
 
 
 if(BUILD_QT)
-    set(qt_url http://download.lulzbot.com/Software/Cura2/build-resources/qt-everywhere-opensource-src-5.9.1.tar.gz)
-    set(qt_md5 e2a13e5a80372e814da08e8b15998a79)
+    set(qt_url http://download.lulzbot.com/Software/Cura2/build-resources/qt-everywhere-src-5.12.0.tar.gz)
+    set(qt_md5 80332bc9ef38cd565f622f2ded065c7f)
 
     if(BUILD_OS_WINDOWS)
        set(qt_options configure.bat )
@@ -437,7 +437,7 @@ if(BUILD_QT)
     list(APPEND qt_options -skip qtdatavis3d)
 #    list(APPEND qt_options -skip qtdeclarative)
     list(APPEND qt_options -skip qtdoc)
-    list(APPEND qt_options -skip qtenginio)
+#    list(APPEND qt_options -skip qtenginio)
     list(APPEND qt_options -skip qtgamepad)
 # qtgraphicaleffects is needed for qtquickcontrols2
 #    list(APPEND qt_options -skip qtgraphicaleffects)
@@ -512,10 +512,10 @@ if(BUILD_SIP)
 
     if(BUILD_OS_WINDOWS)
         set(SIP_VERSION 0x041301)
-        set(SIP_VERSION_STR 4.19.3 )
+        set(SIP_VERSION_STR 4.19.13 )
     else()
         set(SIP_VERSION 0x041301)
-        set(SIP_VERSION_STR 4.19.3 )
+        set(SIP_VERSION_STR 4.19.13 )
     endif()
     # set(SIP_VERSION_NUM )
     set(SIP_BINARY_PATH ${EXTERNALPROJECT_INSTALL_PREFIX}/bin/sip )
@@ -790,7 +790,7 @@ if(BUILD_PYQT)
     ExternalProject_Add(PyQt
         DEPENDS Python Qt Sip
         GIT_REPOSITORY https://code.alephobjects.com/source/PyQt5_gpl/
-        GIT_TAG 815193dc7c0219de561e7acb332540e784341c59
+        GIT_TAG 6250b3233fb984679556b3add395e0f453fd125b
         CONFIGURE_COMMAND ${pyqt_command}
         BUILD_IN_SOURCE 1
     )
@@ -798,7 +798,7 @@ else()
     if(BUILD_OS_WIN32)
         add_custom_target(PyQt
             DEPENDS Python Qt Sip
-            COMMAND ${PYTHON_EXECUTABLE} -m pip install --target=${PYTHONPATH} PyQt5==5.9
+            COMMAND ${PYTHON_EXECUTABLE} -m pip install --target=${PYTHONPATH} PyQt5==5.12
             COMMENT "Installing PyQt5"
         )
     else()

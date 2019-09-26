@@ -392,8 +392,8 @@ endif()
 
 
 if(BUILD_QT)
-    set(qt_url http://download.lulzbot.com/Software/Cura2/build-resources/qt-everywhere-src-5.12.0.tar.gz)
-    set(qt_md5 80332bc9ef38cd565f622f2ded065c7f)
+    set(qt_url http://download.lulzbot.com/Software/Cura2/build-resources/qt-everywhere-src-5.12.5.tar.gz)
+    set(qt_md5 ca9293b5b276c8fd0c16cc824c12a998)
 
     if(BUILD_OS_WINDOWS)
        set(qt_options configure.bat )
@@ -790,7 +790,8 @@ if(BUILD_PYQT)
     ExternalProject_Add(PyQt
         DEPENDS Python Qt Sip
         GIT_REPOSITORY https://code.alephobjects.com/source/PyQt5_gpl/
-        GIT_TAG 6250b3233fb984679556b3add395e0f453fd125b
+        # PyQT 5.12.3
+        GIT_TAG 4f683a14dc3667b0cb677dae1cfc90e27a9782d6
         CONFIGURE_COMMAND ${pyqt_command}
         BUILD_IN_SOURCE 1
     )

@@ -393,7 +393,7 @@ endif()
 
 if(BUILD_QT)
     set(qt_url http://download.lulzbot.com/Software/Cura2/build-resources/qt-everywhere-src-5.12.5.tar.gz)
-    set(qt_md5 ca9293b5b276c8fd0c16cc824c12a998)
+    set(qt_md5 278bc2c0ca66b531630d231a00a375a7)
 
     if(BUILD_OS_WINDOWS)
        set(qt_options configure.bat )

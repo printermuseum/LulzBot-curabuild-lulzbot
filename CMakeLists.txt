@@ -502,6 +502,8 @@ if(BUILD_SIP)
     list(APPEND sip_command --incdir=${EXTERNALPROJECT_INSTALL_PREFIX}/include )
     list(APPEND sip_command --sipdir=${EXTERNALPROJECT_INSTALL_PREFIX}/share/sip )
     list(APPEND sip_command --stubsdir=${EXTERNALPROJECT_INSTALL_PREFIX}/${PYTHON_SITE_PACKAGES_DIR} )
+    list(APPEND sip_command --sip-module PyQt5.sip)
+    # list(APPEND sip_command --no-tools)
 
     if(BUILD_OS_WINDOWS)
 	list(APPEND sip_command --platform win32-g++)
@@ -510,13 +512,9 @@ if(BUILD_SIP)
 #	list(APPEND sip_command CXXFLAGS+="-DPy_TRACE_DEFS")
     endif()
 
-    if(BUILD_OS_WINDOWS)
-        set(SIP_VERSION 0x041301)
-        set(SIP_VERSION_STR 4.19.13 )
-    else()
-        set(SIP_VERSION 0x041301)
-        set(SIP_VERSION_STR 4.19.13 )
-    endif()
+    set(SIP_VERSION 0x041301)
+    set(SIP_VERSION_STR 4.19.18 )
+
     # set(SIP_VERSION_NUM )
     set(SIP_BINARY_PATH ${EXTERNALPROJECT_INSTALL_PREFIX}/bin/sip )
     set(SIP_DEFAULT_SIP_DIR ${EXTERNALPROJECT_INSTALL_PREFIX}/share/sip )
@@ -764,6 +762,7 @@ if(BUILD_PYQT)
     list(APPEND pyqt_command --destdir=${EXTERNALPROJECT_INSTALL_PREFIX}/${PYTHON_SITE_PACKAGES_DIR})
     list(APPEND pyqt_command --bindir=${EXTERNALPROJECT_INSTALL_PREFIX}/bin)
     list(APPEND pyqt_command --sipdir=${EXTERNALPROJECT_INSTALL_PREFIX}/share/sip)
+    list(APPEND pyqt_command --sip-incdir=${EXTERNALPROJECT_INSTALL_PREFIX}/include)
     list(APPEND pyqt_command --stubsdir=${EXTERNALPROJECT_INSTALL_PREFIX}/${PYTHON_SITE_PACKAGES_DIR})
     list(APPEND pyqt_command --verbose)
     list(APPEND pyqt_command --no-python-dbus)
@@ -790,8 +789,8 @@ if(BUILD_PYQT)
     ExternalProject_Add(PyQt
         DEPENDS Python Qt Sip
         GIT_REPOSITORY https://code.alephobjects.com/source/PyQt5_gpl/
-        # PyQT 5.12.3
-        GIT_TAG 4f683a14dc3667b0cb677dae1cfc90e27a9782d6
+        # PyQT 5.13.0
+        GIT_TAG c0b04b7534a34948400eb887ca6a877b7c19e711
         CONFIGURE_COMMAND ${pyqt_command}
         BUILD_IN_SOURCE 1
     )

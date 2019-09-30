@@ -60,7 +60,7 @@ def findSubPackages(root_package_path, package_name):
     return includes
 
 includes = [
-    "sip", 
+    "PyQt5.sip", 
     "ctypes",
     "uuid",
     "UM",

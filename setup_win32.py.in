@@ -5,6 +5,7 @@ import sys
 sys.path.append('inst/@PYTHON_SITE_PACKAGES_DIR@')
 
 from cx_Freeze import setup, Executable, hooks
+import PyQt5
 import UM
 import UM.Qt
 import cura

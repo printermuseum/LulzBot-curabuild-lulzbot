@@ -340,6 +340,10 @@ if(BUILD_PYTHON)
            "s/#define HAVE_CLOCK_GETTIME 1/\\/* #undef HAVE_CLOCK_GETTIME *\\//g" pyconfig.h)
         list(APPEND python_configure_patch_command COMMAND
            echo "fixing pyconfig.h with sed -ie 's/#define HAVE_CLOCK_GETTIME 1/\\/* #undef HAVE_CLOCK_GETTIME *\\//g'")
+        list(APPEND python_configure_patch_command COMMAND sed -ie
+           "s/#define HAVE_UTIMENSAT 1/\\/* #undef HAVE_UTIMENSAT *\\//g" pyconfig.h)
+        list(APPEND python_configure_patch_command COMMAND
+           echo "fixing pyconfig.h with sed -ie 's/#define HAVE_UTIMENSAT 1/\\/* #undef HAVE_UTIMENSAT *\\//g'")
 
       else()
         set( python_configure_patch_command)

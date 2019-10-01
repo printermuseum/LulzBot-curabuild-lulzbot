@@ -34,7 +34,7 @@ PLIST = {
 OPTIONS = {
     "argv_emulation": False, 
     "includes": [
-        "sip",
+        "PyQt5.sip",
         "ctypes", 
         "UM",
         "cura",

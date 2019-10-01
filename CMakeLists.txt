@@ -517,7 +517,7 @@ if(BUILD_SIP)
     endif()
 
     set(SIP_VERSION 0x041301)
-    set(SIP_VERSION_STR 4.19.19 )
+    set(SIP_VERSION_STR 4.19.18 )
 
     # set(SIP_VERSION_NUM )
     set(SIP_BINARY_PATH ${EXTERNALPROJECT_INSTALL_PREFIX}/bin/sip )

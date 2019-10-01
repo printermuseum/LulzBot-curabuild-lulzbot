@@ -517,7 +517,7 @@ if(BUILD_SIP)
     endif()
 
     set(SIP_VERSION 0x041301)
-    set(SIP_VERSION_STR 4.19.18 )
+    set(SIP_VERSION_STR 4.19.19 )
 
     # set(SIP_VERSION_NUM )
     set(SIP_BINARY_PATH ${EXTERNALPROJECT_INSTALL_PREFIX}/bin/sip )
@@ -802,7 +802,7 @@ else()
     if(BUILD_OS_WIN32)
         add_custom_target(PyQt
             DEPENDS Python Qt Sip
-            COMMAND ${PYTHON_EXECUTABLE} -m pip install --target=${PYTHONPATH} PyQt5==5.12
+            COMMAND ${PYTHON_EXECUTABLE} -m pip install --upgrade --target=${PYTHONPATH} PyQt5==5.13.0
             COMMENT "Installing PyQt5"
         )
     else()

@@ -6,6 +6,10 @@ sys.path.append('inst/@PYTHON_SITE_PACKAGES_DIR@')
 
 from cx_Freeze import setup, Executable, hooks
 import PyQt5
+try:
+    from PyQt5 import sip
+except ImportError:
+    import sip
 import UM
 import UM.Qt
 import cura

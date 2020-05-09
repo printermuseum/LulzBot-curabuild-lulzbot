@@ -52,7 +52,7 @@ On Windows, the following dependencies are needed for building( not all for 32-b
   * Once installed, `root` directory of the installation should be available on your `%PATH%`.
   * This project supports Python 3.5.1 except for a bug in cx_Freeze.  Use Python 3.5.2 if possible.
   * You will need the latest version of pip `python -m pip install -U pip`
-* **Visual C++ 2015 Build Tools (http://landinghub.visualstudio.com/visual-cpp-build-tools)**:
+* **Visual C++ 2015 Build Tools (https://www.microsoft.com/en-us/download/details.aspx?id=48159)**:
   Go to "custom installation" and choose:
     * Select features:
       * Windows 10 SDK 10.0.10.240

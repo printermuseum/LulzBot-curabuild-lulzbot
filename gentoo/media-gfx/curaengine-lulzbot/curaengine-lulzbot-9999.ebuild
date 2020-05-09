@@ -7,8 +7,8 @@ inherit cmake-utils eutils git-r3
 
 
 DESCRIPTION="A 3D model slicing engine for 3D printing"
-HOMEPAGE="https://code.alephobjects.com/source/curaengine-lulzbot"
-EGIT_REPO_URI="https://code.alephobjects.com/source/curaengine-lulzbot.git"
+HOMEPAGE="https://gitlab.com/lulzbot3d/cura-le/curaengine"
+EGIT_REPO_URI="https://gitlab.com/lulzbot3d/cura-le/curaengine.git"
 KEYWORDS="~amd64 ~x86"
 
 LICENSE="AGPL-3"

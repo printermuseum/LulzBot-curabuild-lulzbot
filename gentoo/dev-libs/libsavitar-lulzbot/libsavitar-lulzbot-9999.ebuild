@@ -7,8 +7,8 @@ PYTHON_COMPAT=( python3_{4,5,6} )
 inherit cmake-utils python-single-r1 git-r3
 
 DESCRIPTION="libSavitar is a c++ implementation of 3mf loading with SIP python bindings"
-HOMEPAGE="https://code.alephobjects.com/source/savitar/"
-EGIT_REPO_URI="https://code.alephobjects.com/source/savitar.git"
+HOMEPAGE="https://gitlab.com/lulzbot3d/cura-le/libsavitar"
+EGIT_REPO_URI="https://gitlab.com/lulzbot3d/cura-le/libsavitar.git"
 KEYWORDS="~amd64 ~x86"
 
 LICENSE="AGPL-3+"

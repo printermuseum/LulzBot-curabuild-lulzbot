@@ -9,8 +9,8 @@ inherit cmake-utils python-single-r1 git-r3
 MY_PN="libArcus"
 
 DESCRIPTION="This library facilitates communication between Cura and its backend"
-HOMEPAGE="https://code.alephobjects.com/source/arcus/"
-EGIT_REPO_URI="https://code.alephobjects.com/source/arcus.git"
+HOMEPAGE="https://gitlab.com/lulzbot3d/cura-le/libarcus"
+EGIT_REPO_URI="https://gitlab.com/lulzbot3d/cura-le/libarcus.git"
 KEYWORDS="~amd64 ~x86"
 
 LICENSE="AGPL-3+"

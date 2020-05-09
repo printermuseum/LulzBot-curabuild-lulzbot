@@ -7,8 +7,8 @@ PYTHON_COMPAT=( python3_{4,5,6} )
 inherit cmake-utils git-r3 fdo-mime gnome2-utils python-single-r1
 
 DESCRIPTION="A 3D model slicing application for 3D printing"
-HOMEPAGE="https://code.alephobjects.com/source/cura-lulzbot/"
-EGIT_REPO_URI="https://code.alephobjects.com/source/cura-lulzbot.git"
+HOMEPAGE="https://gitlab.com/lulzbot3d/cura-le/cura-lulzbot"
+EGIT_REPO_URI="https://gitlab.com/lulzbot3d/cura-le/cura-lulzbot.git"
 EGIT_BRANCH="master"
 
 LICENSE="AGPL-3+"

@@ -7,8 +7,8 @@ PYTHON_COMPAT=( python3_{4,5,6} )
 inherit cmake-utils git-r3 python-single-r1
 
 DESCRIPTION="A Python framework for building 3D printing related applications"
-HOMEPAGE="https://code.alephobjects.com/diffusion/U/"
-EGIT_REPO_URI="https://code.alephobjects.com/diffusion/U/uranium.git"
+HOMEPAGE="https://gitlab.com/lulzbot3d/cura-le/uranium"
+EGIT_REPO_URI="https://gitlab.com/lulzbot3d/cura-le/uranium.git"
 EGIT_BRANCH="master"
 KEYWORDS="~amd64 ~x86"
 

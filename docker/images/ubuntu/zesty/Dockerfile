@@ -10,32 +10,32 @@ ENV DIST="zesty"
 # Arcus env variables
 ENV ARCUS_PKG_VERSION=""
 ENV ARCUS_GIT_REVISION="master"
-ENV ARCUS_GIT_REPO="https://code.alephobjects.com/source/arcus.git"
+ENV ARCUS_GIT_REPO="https://gitlab.com/lulzbot3d/cura-le/libarcus.git"
 
 # Savitar env variables
 ENV SAVITAR_PKG_VERSION=""
 ENV SAVITAR_GIT_REVISION="master"
-ENV SAVITAR_GIT_REPO="https://code.alephobjects.com/source/savitar.git"
+ENV SAVITAR_GIT_REPO="https://gitlab.com/lulzbot3d/cura-le/libsavitar.git"
 
 # Uranium env variables
 ENV URANIUM_PKG_VERSION=""
 ENV URANIUM_GIT_REVISION="master"
-ENV URANIUM_GIT_REPO="https://code.alephobjects.com/diffusion/U/uranium.git"
+ENV URANIUM_GIT_REPO="https://gitlab.com/lulzbot3d/cura-le/uranium.git"
 
 # Cura Engine env variables
 ENV CURAENGINE_PKG_VERSION=""
 ENV CURAENGINE_GIT_REVISION="master"
-ENV CURAENGINE_GIT_REPO="https://code.alephobjects.com/diffusion/CTE/cura-engine.git"
+ENV CURAENGINE_GIT_REPO="https://gitlab.com/lulzbot3d/cura-le/curaengine.git"
 
 # Cura2 env variables
 ENV CURA2_PKG_VERSION=""
 ENV CURA2_GIT_REVISION="master"
-ENV CURA2_GIT_REPO="https://code.alephobjects.com/source/Cura2.git"
+ENV CURA2_GIT_REPO="https://gitlab.com/lulzbot3d/cura-le/cura-lulzbot.git"
 
 # Cura Binary Data env variables
 ENV CBD_PKG_VERSION=""
 ENV CBD_GIT_REVISION="master"
-ENV CBD_GIT_REPO="https://code.alephobjects.com/diffusion/CBD/cura-binary-data.git"
+ENV CBD_GIT_REPO="https://gitlab.com/lulzbot3d/cura-le/cura-binary-data.git"
 ENV CBD_BUILD_MARLIN="ON"
 ENV CBD_CURA_I18N="OFF"
 ENV CBD_URANIUM="OFF"
@@ -46,7 +46,7 @@ ENV FDM_GIT_REVISION="master"
 ENV FDM_GIT_REPO="https://github.com/Ultimaker/fdm_materials.git"
 
 # Cura2 PostProcessing plugin env variables
-ENV CURA2_POSTPROCESSING_GIT_REPO="https://code.alephobjects.com/source/Cura2-PostProcessing.git"
+ENV CURA2_POSTPROCESSING_GIT_REPO="https://gitlab.com/lulzbot3d/cura-le/curale-post-processing-plugin.git"
 ENV CURA2_POSTPROCESSING_GIT_REVISION="master"
 ENV CURA2_POSTPROCESSING_VERSION=""
 

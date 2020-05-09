@@ -96,7 +96,7 @@ setup(
     name="cura-lulzbot",
     app=["inst/bin/cura_app.py"],
     version="@CURA_MAJOR_VERSION@.@CURA_MINOR_VERSION@.@CURA_PATCH_VERSION@",
-    author="Aleph Objects",
+    author="Lulzbot",
     url="http://www.lulzbot.com/cura",
     license="GNU AFFERO GENERAL PUBLIC LICENSE (AGPL)",
     options={"py2app": OPTIONS},

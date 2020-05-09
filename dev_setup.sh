@@ -7,8 +7,8 @@ rm -rf ../devenv/bin ../devenv/lib ../devenv/share
 mkdir -p ../devenv
 cp -r inst/bin inst/lib inst/share ../devenv
 cd ../devenv
-git clone https://code.alephobjects.com/diffusion/CT/cura-lulzbot.git cura
-git clone https://code.alephobjects.com/diffusion/U/uranium.git
+git clone https://gitlab.com/lulzbot3d/cura-le/cura-lulzbot.git cura
+git clone https://gitlab.com/lulzbot3d/cura-le/uranium.git
 rm -rf share/uranium share/cura lib/cura lib/uranium lib/python3/dist-packages/cura lib/python3/dist-packages/UM
 cat > cura.sh <<EOF
 #!/bin/bash

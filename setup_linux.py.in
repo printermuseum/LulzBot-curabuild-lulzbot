@@ -124,7 +124,7 @@ executables = [
 setup(
     name = "cura-lulzbot",
     version = "@CURA_MAJOR_VERSION@.@CURA_MINOR_VERSION@.@CURA_PATCH_VERSION@",
-    author = "Aleph Objects",
+    author = "Lulzbot",
     url="http://www.lulzbot.com/cura",
     description = "3D Slicer Software",
     license="GNU AFFERO GENERAL PUBLIC LICENSE (AGPL)",

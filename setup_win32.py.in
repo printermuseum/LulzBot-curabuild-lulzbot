@@ -113,8 +113,8 @@ executables = [
 setup(
     name="cura-lulzbot",
     version="@CURA_MAJOR_VERSION@.@CURA_MINOR_VERSION@.@CURA_PATCH_VERSION@",
-    author="Aleph Objects",
-    author_email="info@lulzbot.com",
+    author="Lulzbot",
+    author_email="it@lulzbot.com",
     url="http://www.lulzbot.com/cura",
     license="GNU AFFERO GENERAL PUBLIC LICENSE (AGPL)",
     scripts=["inst/bin/cura_app.py"],

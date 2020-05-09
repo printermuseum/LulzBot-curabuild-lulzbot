@@ -4,8 +4,8 @@ PYTHON_COMPAT=( python3_{4,5,6} )
 inherit git-r3 distutils-r1
 
 DESCRIPTION="A Python framework for building 3D printing related applications"
-HOMEPAGE="https://code.alephobjects.com/source/numpy-stl"
-EGIT_REPO_URI="https://code.alephobjects.com/source/numpy-stl.git"
+HOMEPAGE="https://gitlab.com/lulzbot3d/cura-le/numpy-stl"
+EGIT_REPO_URI="https://gitlab.com/lulzbot3d/cura-le/numpy-stl.git"
 EGIT_BRANCH="master"
 KEYWORDS="~amd64 ~x86"
 

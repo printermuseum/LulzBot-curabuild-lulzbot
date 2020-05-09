@@ -26,7 +26,7 @@ function build_pythonuranium () {
   cd /Cura2build
 
   if [ ! -d "build/uranium" ]; then
-    git clone "https://code.alephobjects.com/diffusion/U/uranium.git"
+    git clone "https://gitlab.com/lulzbot3d/cura-le/uranium.git"
     cd uranium
     git checkout -f $revision
     #patch_uranium "/Cura2build/config/uranium/CPackConfig.cmake.patch"

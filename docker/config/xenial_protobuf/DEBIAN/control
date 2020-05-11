@@ -1,6 +1,6 @@
 Package: python3-protobuf
 Architecture: all
-Maintainer: Alephobjects
+Maintainer: Lulzbot
 Depends: python3 (>=3.5)
 Priority: required
 Version: 3.3.0

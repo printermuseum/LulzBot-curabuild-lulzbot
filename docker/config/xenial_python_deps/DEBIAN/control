@@ -1,6 +1,6 @@
 Package: cura2-python3.5-deps
 Architecture: all
-Maintainer: Alephobjects
+Maintainer: Lulzbot
 Depends: python3 (>=3.5)
 Priority: required
 Version: PYTHON_DEPS_PKG_VERSION

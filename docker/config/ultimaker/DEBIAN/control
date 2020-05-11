@@ -1,6 +1,6 @@
 Package: ultimaker
 Architecture: all
-Maintainer: Alephobjects
+Maintainer: Lulzbot
 Priority: required
 Version: 1.0.0
 Description: Cura2 ultimaker package

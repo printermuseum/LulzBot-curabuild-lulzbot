@@ -189,6 +189,6 @@ except FileNotFoundError:
 
 # Due to a combination of three bugs (Python library reflection bug, cx_Freeze bug, and a bug in a particular distribution of scipy),
 # this file sometimes gets named with the wrong case and can't be found by Python.
-broken_ckdtree_path = 'dist/scipy/spatial/cKDTree.cp35-win32.pyd'
+broken_ckdtree_path = 'dist/lib/scipy/spatial/cKDTree.cp35-win32.pyd'
 if os.path.isfile(broken_ckdtree_path):
-    os.rename(broken_ckdtree_path, 'dist/scipy/spatial/ckdtree.cp35-win32.pyd')
+    os.rename(broken_ckdtree_path, 'dist/lib/scipy/spatial/ckdtree.cp35-win32.pyd')

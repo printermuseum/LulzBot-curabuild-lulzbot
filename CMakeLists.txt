@@ -43,12 +43,12 @@ macro(string_option name info default_value)
 endmacro()
 
 string_option(MINIMUM_PYTHON_VERSION "Minimum Python Version" "3.5.0")
-string_option(ARCUS_URL "Arcus Git Url" "https://gitlab.com/lulzbot3d/cura-le/libarcus")
-string_option(SAVITAR_URL "Savitar Git Url" "https://gitlab.com/lulzbot3d/cura-le/libsavitar")
-string_option(CURA_URL "Cura Git Url" "https://gitlab.com/lulzbot3d/cura-le/cura-lulzbot")
-string_option(CURAENGINE_URL "CuraEngine Git Url" "https://gitlab.com/lulzbot3d/cura-le/cura-engine-le")
-string_option(URANIUM_URL "Uranium Git Url" "https://gitlab.com/lulzbot3d/cura-le/uranium")
-string_option(CURA_BINARY_URL "Binary Data Url" "https://gitlab.com/lulzbot3d/cura-le/cura-binary-data")
+string_option(ARCUS_URL "Arcus Git Url" "https://gitlab.com/lulzbot3d/cura-le/libarcus.git")
+string_option(SAVITAR_URL "Savitar Git Url" "https://gitlab.com/lulzbot3d/cura-le/libsavitar.git")
+string_option(CURA_URL "Cura Git Url" "https://gitlab.com/lulzbot3d/cura-le/cura-lulzbot.git")
+string_option(CURAENGINE_URL "CuraEngine Git Url" "https://gitlab.com/lulzbot3d/cura-le/cura-engine-le.git")
+string_option(URANIUM_URL "Uranium Git Url" "https://gitlab.com/lulzbot3d/cura-le/uranium.git")
+string_option(CURA_BINARY_URL "Binary Data Url" "https://gitlab.com/lulzbot3d/cura-le/cura-binary-data.git")
 
 if(WIN32)
     option(BUILD_64BIT "Create a 64-bit build" OFF)
@@ -143,7 +143,7 @@ unset(CURA_PATCH_VERSION CACHE)
 if(DEFINED ENV{CURA_PATCH_VERSION})
     set(CURA_PATCH_VERSION $ENV{CURA_PATCH_VERSION} CACHE STRING "Cura Patch Version" FORCE)
 else()
-    set(CURA_PATCH_VERSION "20" CACHE STRING "Cura Patch Version")
+    set(CURA_PATCH_VERSION "22" CACHE STRING "Cura Patch Version")
 endif()
 unset(CURA_EXTRA_VERSION CACHE)
 if(DEFINED ENV{CURA_EXTRA_VERSION})
@@ -268,7 +268,7 @@ if(BUILD_PYTHON)
       endif()
       ExternalProject_Add(Python
           DEPENDS PythonPatch
-          GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/python-cmake-buildsystem
+          GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/python-cmake-buildsystem.git
           GIT_TAG origin/master
           CONFIGURE_COMMAND ${python_configure_command}
           BUILD_COMMAND  ${MAKE_EXECUTABLE}
@@ -583,7 +583,7 @@ if(BUILD_PYTHONSIX)
     message(STATUS "---> PythonSix Install: ${install_python_six}")
     ExternalProject_Add(PythonSix
         DEPENDS Python
-        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/six
+        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/six.git
         GIT_TAG c3ec058bf8c4d6329224eac53366c8e9ce511417
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_python_six}
@@ -604,7 +604,7 @@ if(BUILD_PYPARSING)
     message(STATUS "---> PyParsing Build: ${build_pyparsing}")
     message(STATUS "---> PyParsing Install: ${install_pyparsing}")
     # XXX Needs to cd to src subdirectory in git archive
-    #   GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/pyparsing
+    #   GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/pyparsing.git
     #   GIT_TAG d7b0aa17d3a300cb64b5796b681eb63e856247a8
     ExternalProject_Add(PyParsing
         DEPENDS Python
@@ -633,7 +633,7 @@ if(BUILD_PYTHON_PACKAGING)
     message(STATUS "---> PythonPackaging Install: ${install_python_packaging}")
     ExternalProject_Add(PythonPackaging
         DEPENDS Python PythonSix PyParsing
-        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/packaging
+        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/packaging.git
         GIT_TAG 79c84ead5177939a9ac93b3532b4a7c15babaffd
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_python_packaging}
@@ -655,7 +655,7 @@ if(BUILD_APPDIRS)
     message(STATUS "---> PythonAppDirs Install: ${install_python_appdirs}")
     ExternalProject_Add(PythonAppDirs
         DEPENDS Python
-	GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/appdirs
+	GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/appdirs.git
         GIT_TAG 859eac40ac7d0b5f3260068c4810d027012f0488
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_python_appdirs}
@@ -676,7 +676,7 @@ if(BUILD_PYTHON_SETUPTOOLS)
     message(STATUS "---> PythonSetupTools Install: ${install_python_setuptools}")
     ExternalProject_Add(PythonSetupTools
         DEPENDS Python PythonPackaging PythonSix PyParsing PythonAppDirs
-        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/setuptools
+        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/setuptools.git
         GIT_TAG d8e1ed570126dfc99ed7f9126df3bfc890e7005d
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_python_setuptools}
@@ -697,7 +697,7 @@ if(BUILD_NETIFACES)
     message(STATUS "---> PythonNetifaces Install: ${install_python_netifaces}")
     ExternalProject_Add(PythonNetifaces
         DEPENDS Python PythonAppDirs
-        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/netifaces
+        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/netifaces.git
         GIT_TAG d3531a51f336e19f0dd2c54102ee79078fd16623
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_python_netifaces}
@@ -718,7 +718,7 @@ if(BUILD_ZEROCONF)
     message(STATUS "---> PythonZeroconf Install: ${install_python_zeroconf}")
     ExternalProject_Add(PythonZeroconf
         DEPENDS PythonNetifaces
-        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/python-zeroconf
+        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/python-zeroconf.git
         GIT_TAG 0.17.6
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_python_zeroconf}
@@ -743,7 +743,7 @@ if ( BUILD_CYTHON )
     message(STATUS "---> Cython Install: ${install_cython}")
     ExternalProject_Add(Cython
         DEPENDS Python Sip PythonAppDirs PythonSetupTools
-        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/cython
+        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/cython.git
         GIT_TAG c9bcf1bed3acf367d6deb0c273cf22db0f18dab2
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_cython}
@@ -796,7 +796,7 @@ if(BUILD_PYQT)
     message(STATUS "---> PyQt config: ${pyqt_command}")
     ExternalProject_Add(PyQt
         DEPENDS Python Qt Sip
-        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/pyqt5_gpl
+        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/pyqt5_gpl.git
         # PyQT 5.13.0
         GIT_TAG c0b04b7534a34948400eb887ca6a877b7c19e711
         CONFIGURE_COMMAND ${pyqt_command}
@@ -827,7 +827,7 @@ if(BUILD_OPENBLAS)
     message(STATUS "---> OpenBLAS config: ${openblas_options}")
     ExternalProject_Add(OpenBLAS
         # URL https://github.com/xianyi/OpenBLAS/archive/v0.2.19.tar.gz
-	GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/openblas
+	GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/openblas.git
 	GIT_TAG 20a413e154948d8b7fc47e7a6d9f13cae98e3856
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${MAKE_EXECUTABLE} ${openblas_options}
@@ -847,7 +847,7 @@ if(BUILD_PYTHON_NOSE)
     message(STATUS "---> PythonNose Install: ${install_python_nose}")
     ExternalProject_Add(PythonNose
         DEPENDS Python PythonSetupTools
-        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/nose
+        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/nose.git
         GIT_TAG 7c26ad1e6b7d308cafa328ad34736d34028c122a
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_python_nose}
@@ -892,7 +892,7 @@ if(BUILD_NUMPY)
         DEPENDS Python OpenBLAS Sip Cython PythonSetupTools PythonNose
         # URL http://downloads.sourceforge.net/project/numpy/NumPy/1.11.2/numpy-1.11.2.tar.gz
         # URL_MD5 03bd7927c314c43780271bf1ab795ebc
-	GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/numpy
+	GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/numpy.git
         GIT_TAG 32776774fd6d7f0e62e68ff191b8f834a77932a4
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${envvar_numpy} ${build_numpy}
@@ -946,7 +946,7 @@ if(BUILD_SCIPY)
     ExternalProject_Add(Scipy
         DEPENDS Python Numpy PythonSix PythonPackaging
         # URL http://downloads.sourceforge.net/project/scipy/scipy/0.16.1/scipy-0.16.1.tar.gz
-	GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/scipy
+	GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/scipy.git
 	GIT_TAG 46cbf563f5010b27017324ca66e1daffb6d21c47
         CONFIGURE_COMMAND ""
 	BUILD_COMMAND ${envvar_scipy} ${build_scipy}
@@ -976,7 +976,7 @@ if (BUILD_SCIPY_LITE)
     message(STATUS "---> PyHull Install: ${install_pyhull}")
     ExternalProject_Add(PyHull
         DEPENDS Python
-        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/pyhull
+        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/pyhull.git
         GIT_TAG e1ef80c0170eeba67f9befdae8e5c627ac656596
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_pyhull}
@@ -991,7 +991,7 @@ if (BUILD_SCIPY_LITE)
     message(STATUS "---> SciPyLite Install: ${install_scipy_lite}")
     ExternalProject_Add(Scipy
         DEPENDS Python Numpy PythonSix PyHull
-        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/lightweight-scipy-for-cura
+        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/lightweight-scipy-for-cura.git
         GIT_TAG origin/master
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_scipy_lite}
@@ -1007,7 +1007,7 @@ if(BUILD_PYSERIAL)
     message(STATUS "---> PySerial Install: ${install_pyserial}")
     ExternalProject_Add(PySerial
         DEPENDS Python
-        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/pyserial
+        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/pyserial.git
         GIT_TAG ffb44d6d7394e2b73bfb1bb91dd69c377c0f8aa0
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_pyserial}
@@ -1028,7 +1028,7 @@ if(BUILD_NUMPY_STL )
     message(STATUS "---> NumpySTL Install: ${install_numpystl}")
     ExternalProject_Add(NumpySTL
         DEPENDS Python Numpy
-        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/numpy-stl
+        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/numpy-stl.git
         GIT_TAG origin/master
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_numpystl}
@@ -1078,7 +1078,7 @@ endif()
 ExternalProject_Add(Protobuf
     # URL https://github.com/google/protobuf/archive/v3.0.0.tar.gz
     # URL_MD5 41f2934b451a82115ccc4aa1f9b156f2
-    GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/protobuf
+    GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/protobuf.git
     GIT_TAG 6a4ffb2f90ef7bbd3f20f2a1db4948630ad37dc8
     CONFIGURE_COMMAND ${CMAKE_COMMAND} -DCMAKE_INSTALL_PREFIX=${EXTERNALPROJECT_INSTALL_PREFIX} -DCMAKE_INSTALL_LIBDIR=lib -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_CXX_FLAGS=${protobuf_cxx_flags} -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE} -G ${CMAKE_GENERATOR} ../Protobuf/cmake
 )
@@ -1231,7 +1231,7 @@ elseif(BUILD_OS_LINUX OR BUILD_OS_WINDOWS)
     ExternalProject_Add( cxFreeze
 	DEPENDS Python PythonAppDirs
 	# URL https://pypi.python.org/packages/d0/6d/9492644452727094543575de9846af5a2b9c764f760e2d414af7c876618c/cx_Freeze-5.0.1.tar.gz
-	GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/cx_freeze
+	GIT_REPOSITORY https://github.com/anthony-tuininga/cx_Freeze.git
         GIT_TAG ddff489431601438e61bb3f8239b9b14a61328c1
 	CONFIGURE_COMMAND ""
 	BUILD_COMMAND ${envvar_cxFreeze} ${PYTHON_EXECUTABLE} setup.py --no-user-cfg build_ext --library-dirs=${EXTERNALPROJECT_INSTALL_PREFIX}/lib
@@ -1554,7 +1554,7 @@ set(CPACK_NSIS_ENABLE_UNINSTALL_BEFORE_INSTALL ON)
 set(CPACK_NSIS_EXECUTABLES_DIRECTORY ".")
 set(CPACK_NSIS_MUI_FINISHPAGE_RUN "cura-lulzbot.exe")
 set(CPACK_NSIS_MENU_LINKS
-    "https://gitlab.com/lulzbot3d/cura-le" "Cura Development Resources"
+    "https://gitlab.com/lulzbot3d/cura-le.git" "Cura Development Resources"
 )
 if(BUILD_OS_WIN32)
     set(CPACK_NSIS_PACKAGE_ARCHITECTURE "32")

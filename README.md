@@ -24,6 +24,7 @@ sudo ln -s xcodebuild xcrun
 ```
 mkdir build
 cd build
+source ../env.sh
 cmake ..
 make
 ```

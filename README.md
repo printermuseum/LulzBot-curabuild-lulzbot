@@ -21,6 +21,11 @@ cd /Applications/Xcode.app/Contents/Developer/usr/bin/
 sudo ln -s xcodebuild xcrun
 ```
 7. Run these commands from the CuraBuild directory:
+Apply patch
+```
+git apply patch.diff
+```
+Start build
 ```
 mkdir build
 cd build

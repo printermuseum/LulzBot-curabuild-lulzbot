@@ -98,7 +98,7 @@ index 9e9e528..9609ec6 100644
 -        INSTALL_COMMAND ${PYTHON_EXECUTABLE} setup.py install ${python_install} --verbose
 +        # BUILD_COMMAND ${PYTHON_EXECUTABLE} setup.py build
 +        BUILD_COMMAND ""
-+        INSTALL_COMMAND ${PYTHON_EXECUTABLE} -m pip install --no-binary :all: py2app==0.12
++        INSTALL_COMMAND ${PYTHON_EXECUTABLE} -m pip install --no-binary :all: py2app==0.12 COMMAND patch ${CMAKE_BINARY_DIR}/inst/lib/python3.5/site-packages/py2app/recipes/sip.py ${CMAKE_BINARY_DIR}/../py2app.patch
          COMMENT "Building py2app"
          BUILD_IN_SOURCE 1
      )

@@ -8,7 +8,7 @@ include(ExternalProject)
 include(GNUInstallDirs)
 
 # Define Options
-option(BUILD_PYTHON "Include Python" ON)
+option(BUILD_PYTHON "Include Python" OFF)
 option(BUILD_CYTHON "Include Cython" ON)
 option(BUILD_QT "Include Qt" ON)
 option(BUILD_SIP "Include SIP" ON)
@@ -144,13 +144,13 @@ unset(CURA_PATCH_VERSION CACHE)
 if(DEFINED ENV{CURA_PATCH_VERSION})
     set(CURA_PATCH_VERSION $ENV{CURA_PATCH_VERSION} CACHE STRING "Cura Patch Version" FORCE)
 else()
-    set(CURA_PATCH_VERSION "30" CACHE STRING "Cura Patch Version")
+    set(CURA_PATCH_VERSION "37" CACHE STRING "Cura Patch Version")
 endif()
 unset(CURA_EXTRA_VERSION CACHE)
 if(DEFINED ENV{CURA_EXTRA_VERSION})
     set(CURA_EXTRA_VERSION $ENV{CURA_EXTRA_VERSION} CACHE STRING "Cura Extra Version Information" FORCE)
 else()
-    set(CURA_EXTRA_VERSION "win10" CACHE STRING "Cura Extra Version Information")
+    set(CURA_EXTRA_VERSION "macos" CACHE STRING "Cura Extra Version Information")
 endif()
 
 set(CURA_VERSION "${CURA_MAJOR_VERSION}.${CURA_MINOR_VERSION}.${CURA_PATCH_VERSION}")
@@ -174,8 +174,8 @@ message(STATUS "Building Cura ${CURA_VERSION}")
 
 if(BUILD_PYTHON)
     if(BUILD_OS_OSX)
-        set(PYTHON_CONFIGURE_CFLAGS "CFLAGS=-I/usr/local/opt/openssl/include")
-        set(PYTHON_CONFIGURE_LDFLAGS "LDFLAGS=-L/usr/local/opt/openssl/lib")
+        set(PYTHON_CONFIGURE_CFLAGS "CFLAGS=$ENV{CFLAGS} -I/usr/local/opt/openssl/include -I/usr/local/opt/zlib/include")
+        set(PYTHON_CONFIGURE_LDFLAGS "LDFLAGS=$ENV{LDFLAGS} -L/usr/local/opt/openssl/lib -L/usr/local/opt/zlib/lib")
     else()
         set(PYTHON_CONFIGURE_CFLAGS)
         set(PYTHON_CONFIGURE_LDFLAGS)
@@ -313,7 +313,9 @@ if(BUILD_PYTHON)
     else() # elseif(BUILD_OS_OSX OR BUILD_OS_LINUX)
       set( python_configure_command ./configure )
       if (BUILD_OS_OSX)
-        list(APPEND python_configure_command --enable-universalsdk)
+        # list(APPEND python_configure_command --enable-universalsdk)
+        list(APPEND python_configure_command --with-universal-archs=64-bit)
+        list(APPEND python_configure_command --with-system-expat)
       endif()
       list(APPEND python_configure_command --prefix=${EXTERNALPROJECT_INSTALL_PREFIX})
       list(APPEND python_configure_command --exec-prefix=${EXTERNALPROJECT_INSTALL_PREFIX})
@@ -823,16 +825,18 @@ if(BUILD_OPENBLAS)
     # Fortran compiler is needed for OpenBLAS, but it does no check whether it is available.
     enable_language (Fortran)
     set(openblas_options DYNAMIC_ARCH=1 NO_STATIC=1)
+    set(envvar_openblas CC=gcc-11 CXX=g++-11 F90=gfortran-11 "CFLAGS=$ENV{CFLAGS} -fallow-argument-mismatch -w" "FFLAGS=$ENV{FFLAGS} -fallow-argument-mismatch -w")
 
     # Let's Use the git untill we have next release
     message(STATUS "---> OpenBLAS config: ${openblas_options}")
     ExternalProject_Add(OpenBLAS
         # URL https://github.com/xianyi/OpenBLAS/archive/v0.2.19.tar.gz
-	GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/openblas.git
-	GIT_TAG 20a413e154948d8b7fc47e7a6d9f13cae98e3856
+        # URL https://github.com/xianyi/OpenBLAS/archive/refs/tags/v0.3.0.tar.gz
+	    GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/openblas.git
+	    GIT_TAG 20a413e154948d8b7fc47e7a6d9f13cae98e3856
         CONFIGURE_COMMAND ""
-        BUILD_COMMAND ${MAKE_EXECUTABLE} ${openblas_options}
-        INSTALL_COMMAND ${MAKE_EXECUTABLE} PREFIX=${EXTERNALPROJECT_INSTALL_PREFIX} install
+        BUILD_COMMAND ${CMAKE_COMMAND} -E env ${envvar_openblas} ${MAKE_EXECUTABLE} ${openblas_options}
+        INSTALL_COMMAND ${CMAKE_COMMAND} -E env ${envvar_openblas} ${MAKE_EXECUTABLE} PREFIX=${EXTERNALPROJECT_INSTALL_PREFIX} install
         BUILD_IN_SOURCE 1
     )
     # SET(OpenBLAS_LIBRARIES ${CMAKE_BINARY_DIR}/inst/lib/libopenblas*)
@@ -876,6 +880,8 @@ if(BUILD_NUMPY)
         list(APPEND build_numpy build_clib )
         list(APPEND build_numpy build_ext )
 #       list(APPEND build_numpy build_ext -j 1 --inplace)
+
+        list(APPEND envvar_numpy CC=gcc-11 CXX=g++-11 F90=gfortran-11 "CFLAGS=$ENV{CFLAGS} -fallow-argument-mismatch" "FFLAGS=$ENV{FFLAGS} -fallow-argument-mismatch -w")
     elseif(BUILD_OS_WINDOWS)
         list(APPEND build_numpy --no-user-cfg )
         list(APPEND build_numpy config --compiler=mingw32 )
@@ -896,8 +902,8 @@ if(BUILD_NUMPY)
 	GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/numpy.git
         GIT_TAG 32776774fd6d7f0e62e68ff191b8f834a77932a4
         CONFIGURE_COMMAND ""
-        BUILD_COMMAND ${envvar_numpy} ${build_numpy}
-        INSTALL_COMMAND ${envvar_numpy} ${install_numpy}
+        BUILD_COMMAND ${CMAKE_COMMAND} -E env ${envvar_numpy} ${build_numpy}
+        INSTALL_COMMAND ${CMAKE_COMMAND} -E env ${envvar_numpy} ${install_numpy}
         BUILD_IN_SOURCE 1
     )
 else()
@@ -931,6 +937,7 @@ if(BUILD_SCIPY)
          list(APPEND build_scipy build_ext --compiler=unix --fcompiler=gnu95)
          # -i -j 1
     elseif(BUILD_OS_OSX)
+         list(APPEND envvar_scipy "LDFLAGS=$ENV{LDFLAGS} -undefined dynamic_lookup"  "FFLAGS=$ENV{FFLAGS} -fallow-argument-mismatch -w")
          list(APPEND build_scipy config )
          list(APPEND build_scipy build_clib )
          list(APPEND build_scipy build_ext )
@@ -950,8 +957,8 @@ if(BUILD_SCIPY)
 	GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/scipy.git
 	GIT_TAG 46cbf563f5010b27017324ca66e1daffb6d21c47
         CONFIGURE_COMMAND ""
-	BUILD_COMMAND ${envvar_scipy} ${build_scipy}
-        INSTALL_COMMAND ${envvar_scipy} ${install_scipy}
+	BUILD_COMMAND ${CMAKE_COMMAND} -E env ${envvar_scipy} ${build_scipy}
+        INSTALL_COMMAND ${CMAKE_COMMAND} -E env ${envvar_scipy} ${install_scipy}
 	BUILD_IN_SOURCE 1
     )
 elseif(NOT BUILD_SCIPY_LITE)
@@ -1008,8 +1015,10 @@ if(BUILD_PYSERIAL)
     message(STATUS "---> PySerial Install: ${install_pyserial}")
     ExternalProject_Add(PySerial
         DEPENDS Python
-        GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/pyserial.git
-        GIT_TAG ffb44d6d7394e2b73bfb1bb91dd69c377c0f8aa0
+        #GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/pyserial.git
+        GIT_REPOSITORY https://github.com/pyserial/pyserial.git
+        #GIT_TAG ffb44d6d7394e2b73bfb1bb91dd69c377c0f8aa0
+        GIT_TAG 0e7634747568547b8a7f9fd0c48ed74f16af4b23
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_pyserial}
         INSTALL_COMMAND ${install_pyserial}
@@ -1177,25 +1186,38 @@ endforeach()
 #----- Installers Needs to be build outside of the Cura -----#
 if(BUILD_OS_OSX)
     # For power management we'll need PyObjc packages for MACOS
-    ExternalProject_Add(pyobjc-core
+    # ExternalProject_Add(pyobjc-core
+        #DEPENDS Python
+        # URL https://files.pythonhosted.org/packages/13/ca/a37de1773e22cd4924549afaf188e783492f0c315ce06970dd816d84eb97/pyobjc-core-5.3.tar.gz
+        # CONFIGURE_COMMAND ""
+        # BUILD_COMMAND ${PYTHON_EXECUTABLE} setup.py build
+        # INSTALL_COMMAND ${PYTHON_EXECUTABLE} setup.py install ${python_install} --verbose
+        #COMMENT "Building pyobjc-core"
+        #BUILD_IN_SOURCE 1
+    # )
+
+    add_custom_target(pyobjc-core
         DEPENDS Python
-        URL https://download.lulzbot.com/Software/Cura2/build-resources/pyobjc-core-4.0.tar.gz
-        CONFIGURE_COMMAND ""
-        BUILD_COMMAND ${PYTHON_EXECUTABLE} setup.py build
-        INSTALL_COMMAND ${PYTHON_EXECUTABLE} setup.py install ${python_install} --verbose
-        COMMENT "Building pyobjc-core"
-        BUILD_IN_SOURCE 1
-    )
-    ExternalProject_Add(pyobjc-framework-cocoa
-        DEPENDS Python pyobjc-core
-        URL https://download.lulzbot.com/Software/Cura2/build-resources/pyobjc-framework-Cocoa-4.0.tar.gz
-        CONFIGURE_COMMAND ""
-        BUILD_COMMAND ${PYTHON_EXECUTABLE} setup.py build
-        INSTALL_COMMAND ${PYTHON_EXECUTABLE} setup.py install ${python_install} --verbose
-        COMMENT "Building pyobjc-framework-cocoa"
-        BUILD_IN_SOURCE 1
+        COMMAND python3.5 -m pip install --target=${PYTHONPATH} pyobjc-core==4.0
+        COMMENT "Installing pyobjc-core"
     )
 
+    # ExternalProject_Add(pyobjc-framework-cocoa
+        # DEPENDS Python pyobjc-core
+        # URL https://files.pythonhosted.org/packages/ff/86/acf828be23970164440c9a3591ae4ace703f707a348f544941272ace52ff/pyobjc-framework-Cocoa-5.3.tar.gz
+        # CONFIGURE_COMMAND ""
+        # BUILD_COMMAND ${PYTHON_EXECUTABLE} setup.py build
+        # INSTALL_COMMAND ${PYTHON_EXECUTABLE} setup.py install ${python_install} --verbose
+        # COMMENT "Building pyobjc-framework-cocoa"
+        # BUILD_IN_SOURCE 1
+    # )
+
+    add_custom_target(pyobjc-framework-cocoa
+        DEPENDS Python pyobjc-core
+        COMMAND python3.5 -m pip install --target=${PYTHONPATH} pyobjc-framework-cocoa==4.0
+        COMMENT "Installing pyobjc-framework-cocoa"
+    )
+    
     #It seems that py2app depends on The following:
     # * setuptools or distribute
     #   setuptools and distribute provide enhancements to distutils, as well as the mechanisms for creating and working with Python Eggs.
@@ -1213,19 +1235,21 @@ if(BUILD_OS_OSX)
     # Mercurial (hg) repo
     # 
     # 6e21535e4832
-    ExternalProject_Add(Py2App
+    EXTERNALPROJECT_Add(Py2App
         DEPENDS Python
-        URL https://download.lulzbot.com/Software/Cura2/build-resources/py2app-0.12.tar.gz
+        # URL https://download.lulzbot.com/Software/Cura2/build-resources/py2app-0.12.tar.gz
+        DOWNLOAD_COMMAND ""
         CONFIGURE_COMMAND ""
-        BUILD_COMMAND ${PYTHON_EXECUTABLE} setup.py build
-        INSTALL_COMMAND ${PYTHON_EXECUTABLE} setup.py install ${python_install} --verbose
+        # BUILD_COMMAND ${PYTHON_EXECUTABLE} setup.py build
+        BUILD_COMMAND ""
+        INSTALL_COMMAND ${PYTHON_EXECUTABLE} -m pip install --no-binary :all: py2app==0.12 COMMAND patch /Library/Frameworks/Python.framework/Versions/3.5/lib/python3.5/site-packages/py2app/recipes/sip.py ${CMAKE_BINARY_DIR}/../py2app.patch
         COMMENT "Building py2app"
         BUILD_IN_SOURCE 1
     )
 elseif(BUILD_OS_LINUX OR BUILD_OS_WINDOWS)
     set (envvar_cxFreeze)
     if(BUILD_OS_LINUX)
-        list(APPEND envvar_cxFreeze CC=gcc CXX=g++ F90=gfortran)
+        list(APPEND envvar_cxFreeze CC=gcc-11 CXX=g++-11 F90=gfortran-11)
     elseif(BUILD_OS_OSX)
     elseif(BUILD_OS_WINDOWS)
     endif()
@@ -1235,8 +1259,8 @@ elseif(BUILD_OS_LINUX OR BUILD_OS_WINDOWS)
 	GIT_REPOSITORY https://github.com/anthony-tuininga/cx_Freeze.git
         GIT_TAG ddff489431601438e61bb3f8239b9b14a61328c1
 	CONFIGURE_COMMAND ""
-	BUILD_COMMAND ${envvar_cxFreeze} ${PYTHON_EXECUTABLE} setup.py --no-user-cfg build_ext --library-dirs=${EXTERNALPROJECT_INSTALL_PREFIX}/lib
-	INSTALL_COMMAND ${envvar_cxFreeze} ${PYTHON_EXECUTABLE} setup.py --no-user-cfg install ${python_install} --verbose
+	BUILD_COMMAND ${CMAKE_COMMAND} -E env ${envvar_cxFreeze} ${PYTHON_EXECUTABLE} setup.py --no-user-cfg build_ext --library-dirs=${EXTERNALPROJECT_INSTALL_PREFIX}/lib
+	INSTALL_COMMAND ${CMAKE_COMMAND} -E env ${envvar_cxFreeze} ${PYTHON_EXECUTABLE} setup.py --no-user-cfg install ${python_install} --verbose
 	COMMENT "Building cxFreeze"
 	BUILD_IN_SOURCE 1
     )
@@ -1264,7 +1288,7 @@ if(BUILD_OS_OSX)
     )
 
     set(run_py2app LD_LIBRARY_PATH=${EXTERNALPROJECT_INSTALL_PREFIX}/lib)
-    list(APPEND run_py2app PYTHONPATH=${EXTERNALPROJECT_INSTALL_PREFIX}/${PYTHON_SITE_PACKAGES_DIR})
+    list(APPEND run_py2app PYTHONPATH=/Library/Frameworks/Python.framework/Versions/3.5/lib/python3.5/site-packages:/Users/lulzbotit/Desktop/No_Touchy_Plz/curabuild-lulzbot/build/inst/lib/python3.5/site-packages:${EXTERNALPROJECT_INSTALL_PREFIX}/${PYTHON_SITE_PACKAGES_DIR})
     list(APPEND run_py2app ${PYTHON_EXECUTABLE} setup_osx.py py2app --excludes="PyQt5.uic")
 
     add_custom_command(

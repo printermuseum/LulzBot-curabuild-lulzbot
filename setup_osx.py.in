@@ -132,4 +132,4 @@ shutil.copy("inst/lib/libQt5DBus.5.dylib", "dist/cura-lulzbot.app/Contents/Frame
 shutil.copy("inst/lib/libQt5PrintSupport.5.dylib", "dist/cura-lulzbot.app/Contents/Frameworks/libQt5PrintSupport.5.dylib")
 
 # Ensure we set the right @rpath value.
-os.system("install_name_tool -add_rpath @executable_path/../Frameworks dist/cura-lulzbot.app/Contents/MacOS/Cura")
+os.system("install_name_tool -add_rpath @executable_path/../Frameworks dist/cura-lulzbot.app/Contents/MacOS/cura-lulzbot")

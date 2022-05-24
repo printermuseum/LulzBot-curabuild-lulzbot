@@ -45,7 +45,7 @@ endmacro()
 string_option(MINIMUM_PYTHON_VERSION "Minimum Python Version" "3.5.0")
 string_option(ARCUS_URL "Arcus Git Url" "https://gitlab.com/lulzbot3d/cura-le/libarcus.git")
 string_option(SAVITAR_URL "Savitar Git Url" "https://gitlab.com/lulzbot3d/cura-le/libsavitar.git")
-string_option(CURA_URL "Cura Git Url" "https://gitlab.com/lulzbot3d/cura-le/curale_sidekick.git")
+string_option(CURA_URL "Cura Git Url" "https://gitlab.com/lulzbot3d/cura-le/cura-lulzbot.git")
 string_option(CURAENGINE_URL "CuraEngine Git Url" "https://gitlab.com/lulzbot3d/cura-le/cura-engine-le.git")
 string_option(URANIUM_URL "Uranium Git Url" "https://gitlab.com/lulzbot3d/cura-le/uranium.git")
 string_option(CURA_BINARY_URL "Binary Data Url" "https://gitlab.com/lulzbot3d/cura-le/cura-binary-data.git")
@@ -144,7 +144,7 @@ unset(CURA_PATCH_VERSION CACHE)
 if(DEFINED ENV{CURA_PATCH_VERSION})
     set(CURA_PATCH_VERSION $ENV{CURA_PATCH_VERSION} CACHE STRING "Cura Patch Version" FORCE)
 else()
-    set(CURA_PATCH_VERSION "31" CACHE STRING "Cura Patch Version")
+    set(CURA_PATCH_VERSION "37" CACHE STRING "Cura Patch Version")
 endif()
 unset(CURA_EXTRA_VERSION CACHE)
 if(DEFINED ENV{CURA_EXTRA_VERSION})
@@ -1009,7 +1009,7 @@ if(BUILD_PYSERIAL)
     ExternalProject_Add(PySerial
         DEPENDS Python
         GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/pyserial.git
-        GIT_TAG ffb44d6d7394e2b73bfb1bb91dd69c377c0f8aa0
+        GIT_TAG 0e7634747568547b8a7f9fd0c48ed74f16af4b23
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_pyserial}
         INSTALL_COMMAND ${install_pyserial}

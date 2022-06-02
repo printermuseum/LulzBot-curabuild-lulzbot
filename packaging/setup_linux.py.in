@@ -167,9 +167,9 @@ executables = [
 ]
 
 setup(
-    name = "Ultimaker Cura",
-    version = "@CURA_MAJOR_VERSION@.@CURA_MINOR_VERSION@.@CURA_PATCH_VERSION@",
-    author = "Ultimaker B.V.",
+    name = "Cura LulzBot Edition",
+    version = "@CURA_VERSION_MAJOR@.@CURA_VERSION_MINOR@.@CURA_VERSION_PATCH@",
+    author = "Ultimaker B.V., Fargo Additive Machinery Equipment 3D",
     url="http://software.ultimaker.com/",
     description = "3D Slicer Software",
     license="GNU LESSER GENERAL PUBLIC LICENSE (LGPL)",

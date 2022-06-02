@@ -1,7 +1,7 @@
 [Desktop Entry]
-Name=Cura
-Name[de]=Cura
-GenericName=3D Printing Software
+Name=Cura LulzBot Edition
+Name[de]=Cura LulzBot Edition
+GenericName=3D Printing Software for LulzBot Brand 3D Printers
 GenericName[de]=3D-Druck-Software
 Comment=Cura converts 3D models into paths for a 3D printer. It prepares your print for maximum accuracy, minimum printing time and good reliability with many extra features that make your print come out great.
 Exec=cura.sh %F

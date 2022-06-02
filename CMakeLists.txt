@@ -3,6 +3,7 @@ project(cura-build)
 cmake_minimum_required(VERSION 3.6)
 
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake)
+list(APPEND CMAKE_PREFIX_PATH ${CMAKE_SOURCE_DIR}/../environment)
 
 option(BUILD_OFFLINE "Build offline (use target 'update' to update sources)." OFF)
 
@@ -42,11 +43,11 @@ endif()
 
 set(EXTERNALPROJECT_INSTALL_PREFIX ${CMAKE_BINARY_DIR}/inst)
 
-# GetFromEnvironmentOrCache(FDMMATERIALS_BRANCH_OR_TAG "master" STRING "The name of the tag or branch to build for fdm_materials")
+GetFromEnvironmentOrCache(FDMMATERIALS_BRANCH_OR_TAG "4.13" STRING "The name of the tag or branch to build for fdm_materials")
 GetFromEnvironmentOrCache(CURABINARYDATA_BRANCH_OR_TAG "upstream-4.13" STRING "The name of the tag or branch to build for cura-binary-data")
 GetFromEnvironmentOrCache(CURAENGINE_BRANCH_OR_TAG "upstream-4.13" STRING "The name of the tag or branch to build for CuraEngine")
 GetFromEnvironmentOrCache(URANIUM_BRANCH_OR_TAG "upstream4.13" STRING "The name of the tag or branch to build for Uranium")
-GetFromEnvironmentOrCache(CURA_BRANCH_OR_TAG "upstream4.13" STRING "The name of the tag or branch to build for Cura")
+GetFromEnvironmentOrCache(CURA_BRANCH_OR_TAG "upstream4.13-dev" STRING "The name of the tag or branch to build for Cura")
 GetFromEnvironmentOrCache(LIBCHARON_BRANCH_OR_TAG "4.13" STRING "The name of the tag or branch to build for libCharon")
 
 GetFromEnvironmentOrCache(CURAENGINE_ENABLE_MORE_COMPILER_OPTIMIZATION_FLAGS "ON" STRING "Whether to enable extra compiler optimization flags for CuraEngine")

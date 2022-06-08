@@ -1009,7 +1009,7 @@ if(BUILD_PYSERIAL)
     ExternalProject_Add(PySerial
         DEPENDS Python
         GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/pyserial.git
-        GIT_TAG ffb44d6d7394e2b73bfb1bb91dd69c377c0f8aa0
+        GIT_TAG 0e7634747568547b8a7f9fd0c48ed74f16af4b23
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ${build_pyserial}
         INSTALL_COMMAND ${install_pyserial}
@@ -1526,13 +1526,13 @@ if (BUILD_OS_LINUX)
         list(APPEND DEB_DEPENDS "libreadline7")
     elseif(DEBIAN_REPO_CODENAME MATCHES "buster")
         message(STATUS "Building BUSTER debian package")
-        list(APPEND DEB_DEPENDS "libssl1.1")
+        list(APPEND DEB_DEPENDS "libssl3")
         list(APPEND DEB_DEPENDS "libpng16-16")
         list(APPEND DEB_DEPENDS "libgfortran5")
         list(APPEND DEB_DEPENDS "libreadline7")
     elseif(DEBIAN_REPO_CODENAME MATCHES "bullseye")
         message(STATUS "Building Bullseye debian package")
-        list(APPEND DEB_DEPENDS "libssl1.1")
+        list(APPEND DEB_DEPENDS "libssl3")
         list(APPEND DEB_DEPENDS "libpng16-16")
         list(APPEND DEB_DEPENDS "libgfortran5")
         list(APPEND DEB_DEPENDS "libreadline8")
@@ -1556,7 +1556,13 @@ if (BUILD_OS_LINUX)
         list(APPEND DEB_DEPENDS "libreadline8")
     elseif(DEBIAN_REPO_CODENAME MATCHES "impish")
         message(STATUS "Building impish ubuntu package")
-        list(APPEND DEB_DEPENDS "libssl1.1")
+        list(APPEND DEB_DEPENDS "libssl3")
+        list(APPEND DEB_DEPENDS "libpng16-16")
+        list(APPEND DEB_DEPENDS "libgfortran5")
+        list(APPEND DEB_DEPENDS "libreadline8")
+    elseif(DEBIAN_REPO_CODENAME MATCHES "jammy")
+        message(STATUS "Building jammy ubuntu package")
+        list(APPEND DEB_DEPENDS "libssl3")
         list(APPEND DEB_DEPENDS "libpng16-16")
         list(APPEND DEB_DEPENDS "libgfortran5")
         list(APPEND DEB_DEPENDS "libreadline8")

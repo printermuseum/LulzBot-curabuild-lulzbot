@@ -21,6 +21,7 @@ cmake_install.cmake
 *.qm
 .DS_Store
 .project
+*.bak
 
 # Build/run side effects
 __pycache__

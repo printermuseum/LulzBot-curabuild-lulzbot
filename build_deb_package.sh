@@ -1,5 +1,5 @@
 #!/bin/bash
-mkdir -p build
+mkdir build
 cd build
 cmake -DCURA_TAG_OR_BRANCH=master -DURANIUM_TAG_OR_BRANCH=master -DCURA_ENGINE_TAG_OR_BRANCH=master -DARCUS_TAG_OR_BRANCH=master -DSAVITAR_TAG_OR_BRANCH=master ../
 echo "You should be able to monitor progress via \"tail -f `pwd`/cura-lulzbot_build.log\" in another terminal"

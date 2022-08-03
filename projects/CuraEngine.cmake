@@ -5,7 +5,7 @@ set(cmake_generator "${CMAKE_GENERATOR}")
 if(BUILD_OS_WINDOWS)
     set(extra_cmake_args -DArcus_DIR=${CMAKE_PREFIX_PATH}/lib-mingw/cmake/Arcus
                          -DCMAKE_LIBRARY_PATH=${CMAKE_PREFIX_PATH}/lib-mingw)
-    set(cmake_generator "MinGW Makefiles")
+    set(cmake_generator "NMake Makefiles")
 elseif (BUILD_OS_OSX)
     if (CMAKE_OSX_DEPLOYMENT_TARGET)
         list(APPEND extra_cmake_args
@@ -18,7 +18,7 @@ elseif (BUILD_OS_OSX)
 endif()
 
 ExternalProject_Add(CuraEngine
-    GIT_REPOSITORY https://github.com/ultimaker/CuraEngine
+    GIT_REPOSITORY https://gitlab.com/lulzbot3d/cura-le/cura-engine-le
     GIT_TAG origin/${CURAENGINE_BRANCH_OR_TAG}
     GIT_SHALLOW 1
     STEP_TARGETS update

@@ -4,6 +4,7 @@ configure_file(${CMAKE_CURRENT_LIST_DIR}/setup_win32.py.in setup.py @ONLY)
 add_custom_target(build_bundle)
 add_dependencies(packaging build_bundle)
 add_dependencies(build_bundle projects)
+set(CPACK_GENERATOR "NSIS")
 
 add_custom_command(
     TARGET build_bundle PRE_LINK
@@ -67,7 +68,6 @@ if(CPACK_GENERATOR MATCHES "NSIS64" OR CPACK_GENERATOR MATCHES "NSIS")
     set(CPACK_NSIS_PACKAGE_ARCHITECTURE "64")
 
     include(packaging/cpackconfig_nsis.cmake)
-    include(CPack)
 
     add_custom_command(
         TARGET build_bundle POST_BUILD
@@ -76,7 +76,40 @@ if(CPACK_GENERATOR MATCHES "NSIS64" OR CPACK_GENERATOR MATCHES "NSIS")
         COMMENT "Copying NSIS scripts from [${CMAKE_SOURCE_DIR}/NSIS] to [${CMAKE_CURRENT_BINARY_DIR}/_CPack_Packages/${CPACK_SYSTEM_NAME}/NSIS]"
     )
 
-elseif(CPACK_GENERATOR MATCHES "WIX")
-    include(packaging/cpackconfig_wix.cmake)
-    include(CPack)
+    include(CPackComponent)
+    cpack_add_component(cura DISPLAY_NAME "Cura Executable and Data Files" REQUIRED)
+    cpack_add_component(drivers DISPLAY_NAME "Install RAMBo Drivers" REQUIRED)
+    cpack_add_component(vcredist DISPLAY_NAME "Install Visual Studio 2015 Redistributable")
+
+    # list(APPEND CPACK_NSIS_EXTRA_INSTALL_COMMANDS "\${If} \${SectionIsSelected} \${drivers}")
+    # list(APPEND CPACK_NSIS_EXTRA_INSTALL_COMMANDS "ExecWait 'rundll32.exe setupapi,InstallHinfSection DefaultInstall 132 $INSTDIR\\\\drivers\\\\rambo.inf'")
+    # list(APPEND CPACK_NSIS_EXTRA_INSTALL_COMMANDS "\${EndIf}")
+
+    string(REPLACE ";" "\n" CPACK_NSIS_EXTRA_INSTALL_COMMANDS "${CPACK_NSIS_EXTRA_INSTALL_COMMANDS}")
+
+    message("CPACK_PACKAGE_VERSION_MAJOR ${CURA_VERSION_MAJOR}")
+    message("CPACK_PACKAGE_VERSION_MINOR ${CURA_VERSION_MINOR}")
+    message("CPACK_PACKAGE_VERSION_PATCH ${CURA_VERSION_PATCH}")
+
+    set(CPACK_PACKAGE_NAME "cura-lulzbot")
+    set(CPACK_PACKAGE_VENDOR "Lulzbot")
+    set(CPACK_PACKAGE_VERSION_MAJOR ${CURA_VERSION_MAJOR})
+    set(CPACK_PACKAGE_VERSION_MINOR ${CURA_VERSION_MINOR})
+    set(CPACK_PACKAGE_VERSION_PATCH ${CURA_VERSION_PATCH})
+    set(CPACK_PACKAGE_VERSION ${CURA_VERSION_MAJOR}.${CURA_VERSION_MINOR}.${CURA_VERSION_PATCH})
+    set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Cura LulzBot Edition 3D Printing Software")
+    set(CPACK_PACKAGE_CONTACT "Lulzbot <it@lulzbot.com>")
+    set(CPACK_PACKAGE_EXECUTABLES cura-lulzbot "cura-lulzbot ${CURA_MAJOR_VERSION}.${CURA_MINOR_VERSION}.${CURA_PATCH_VERSION}")
+    set(CPACK_PACKAGE_INSTALL_DIRECTORY "cura-lulzbot ${CURA_VERSION_MAJOR}.${CURA_VERSION_MINOR}")
+
+    message("CPACK_PACKAGE_VERSION ${CPACK_PACKAGE_VERSION}")
+    message("INSTALL DIRECTORY ${CPACK_PACKAGE_INSTALL_DIRECTORY}")
+
+    set(CPACK_NSIS_ENABLE_UNINSTALL_BEFORE_INSTALL ON)
+    set(CPACK_NSIS_EXECUTABLES_DIRECTORY ".")
+    set(CPACK_NSIS_MUI_FINISHPAGE_RUN "cura-lulzbot.exe")
+    set(CPACK_NSIS_MENU_LINKS "https://gitlab.com/lulzbot3d/cura-le.git" "Cura Development Resources")
+
 endif()
+
+include(CPack)

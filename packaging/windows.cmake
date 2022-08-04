@@ -55,9 +55,9 @@ install(DIRECTORY ${CMAKE_BINARY_DIR}/package/
 
 if(CPACK_GENERATOR MATCHES "NSIS64" OR CPACK_GENERATOR MATCHES "NSIS")
     # Only NSIS needs to have arduino and vcredist
-    install(DIRECTORY ${EXTERNALPROJECT_INSTALL_PREFIX}/arduino
+    install(DIRECTORY ${EXTERNALPROJECT_INSTALL_PREFIX}/drivers
             DESTINATION "."
-            COMPONENT "arduino"
+            COMPONENT "drivers"
     )
 
     install(FILES ${EXTERNALPROJECT_INSTALL_PREFIX}/vcredist_x64.exe
@@ -79,11 +79,11 @@ if(CPACK_GENERATOR MATCHES "NSIS64" OR CPACK_GENERATOR MATCHES "NSIS")
     include(CPackComponent)
     cpack_add_component(cura DISPLAY_NAME "Cura Executable and Data Files" REQUIRED)
     cpack_add_component(drivers DISPLAY_NAME "Install RAMBo Drivers" REQUIRED)
-    cpack_add_component(vcredist DISPLAY_NAME "Install Visual Studio 2015 Redistributable")
+    cpack_add_component(vcredist DISPLAY_NAME "Install Visual Studio 2015-2022 Redistributable")
 
-    # list(APPEND CPACK_NSIS_EXTRA_INSTALL_COMMANDS "\${If} \${SectionIsSelected} \${drivers}")
-    # list(APPEND CPACK_NSIS_EXTRA_INSTALL_COMMANDS "ExecWait 'rundll32.exe setupapi,InstallHinfSection DefaultInstall 132 $INSTDIR\\\\drivers\\\\rambo.inf'")
-    # list(APPEND CPACK_NSIS_EXTRA_INSTALL_COMMANDS "\${EndIf}")
+    list(APPEND CPACK_NSIS_EXTRA_INSTALL_COMMANDS "\${If} \${SectionIsSelected} \${drivers}")
+    list(APPEND CPACK_NSIS_EXTRA_INSTALL_COMMANDS "ExecWait 'rundll32.exe setupapi,InstallHinfSection DefaultInstall 132 $INSTDIR\\\\drivers\\\\rambo.inf'")
+    list(APPEND CPACK_NSIS_EXTRA_INSTALL_COMMANDS "\${EndIf}")
 
     string(REPLACE ";" "\n" CPACK_NSIS_EXTRA_INSTALL_COMMANDS "${CPACK_NSIS_EXTRA_INSTALL_COMMANDS}")
 
@@ -99,7 +99,7 @@ if(CPACK_GENERATOR MATCHES "NSIS64" OR CPACK_GENERATOR MATCHES "NSIS")
     set(CPACK_PACKAGE_VERSION ${CURA_VERSION_MAJOR}.${CURA_VERSION_MINOR}.${CURA_VERSION_PATCH})
     set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Cura LulzBot Edition 3D Printing Software")
     set(CPACK_PACKAGE_CONTACT "Lulzbot <it@lulzbot.com>")
-    set(CPACK_PACKAGE_EXECUTABLES cura-lulzbot "cura-lulzbot ${CURA_MAJOR_VERSION}.${CURA_MINOR_VERSION}.${CURA_PATCH_VERSION}")
+    set(CPACK_PACKAGE_EXECUTABLES CuraLE "CuraLE ${CURA_VERSION_MAJOR}.${CURA_VERSION_MINOR}.${CURA_VERSION_PATCH}")
     set(CPACK_PACKAGE_INSTALL_DIRECTORY "cura-lulzbot ${CURA_VERSION_MAJOR}.${CURA_VERSION_MINOR}")
 
     message("CPACK_PACKAGE_VERSION ${CPACK_PACKAGE_VERSION}")
@@ -107,7 +107,7 @@ if(CPACK_GENERATOR MATCHES "NSIS64" OR CPACK_GENERATOR MATCHES "NSIS")
 
     set(CPACK_NSIS_ENABLE_UNINSTALL_BEFORE_INSTALL ON)
     set(CPACK_NSIS_EXECUTABLES_DIRECTORY ".")
-    set(CPACK_NSIS_MUI_FINISHPAGE_RUN "cura-lulzbot.exe")
+    set(CPACK_NSIS_MUI_FINISHPAGE_RUN "CuraLE.exe")
     set(CPACK_NSIS_MENU_LINKS "https://gitlab.com/lulzbot3d/cura-le.git" "Cura Development Resources")
 
 endif()

@@ -543,52 +543,52 @@ FunctionEnd
 !include "FileAssociation.nsh"
 
 Section /o "Open 3MF files with Cura"
-    ${RegisterExtension} "$INSTDIR\Cura.exe" ".3mf" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "3D Manufacturing Format"
+    ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".3mf" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "3D Manufacturing Format"
 SectionEnd
 
 Section /o "Open AMF files with Cura"
-    ${RegisterExtension} "$INSTDIR\Cura.exe" ".amf" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Additive Manufacturing Format"
+    ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".amf" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Additive Manufacturing Format"
 SectionEnd
 
 Section /o "Open CTM files with Cura"
-    ${RegisterExtension} "$INSTDIR\Cura.exe" ".ctm" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Open Compressed Triangle Mesh"
+    ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".ctm" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Open Compressed Triangle Mesh"
 SectionEnd
 
 Section /o "Open DAE files with Cura"
-    ${RegisterExtension} "$INSTDIR\Cura.exe" ".dae" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "COLLADA Digital Asset Exchange"
+    ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".dae" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "COLLADA Digital Asset Exchange"
 SectionEnd
 
 Section /o "Open GLB files with Cura"
-    ${RegisterExtension} "$INSTDIR\Cura.exe" ".glb" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "glTF Binary"
+    ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".glb" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "glTF Binary"
 SectionEnd
 
 Section /o "Open glTF files with Cura"
-    ${RegisterExtension} "$INSTDIR\Cura.exe" ".gltf" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "glTF Embedded JSON"
+    ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".gltf" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "glTF Embedded JSON"
 SectionEnd
 
 Section /o "Open OBJ files with Cura"
-    ${RegisterExtension} "$INSTDIR\Cura.exe" ".obj" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.obj.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Wavefront OBJ"
+    ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".obj" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.obj.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Wavefront OBJ"
 SectionEnd
 
 Section /o "Open PLY files with Cura"
-    ${RegisterExtension} "$INSTDIR\Cura.exe" ".ply" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.ply.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Stanford Triangle Format"
+    ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".ply" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.ply.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Stanford Triangle Format"
 SectionEnd
 
 Section "Open STL files with Cura"
-    ${RegisterExtension} "$INSTDIR\Cura.exe" ".stl" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.stl.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Stereolithography Mesh"
+    ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".stl" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.stl.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Stereolithography Mesh"
 SectionEnd
 
 Section /o "Open X3D files with Cura"
-    ${RegisterExtension} "$INSTDIR\Cura.exe" ".x3d" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.x3d.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "XML-based 3D model"
+    ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".x3d" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.x3d.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "XML-based 3D model"
 SectionEnd
 
 Section /o "Open ZAE files with Cura"
-    ${RegisterExtension} "$INSTDIR\Cura.exe" ".zae" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Compressed COLLADA Digital Asset Exchange"
+    ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".zae" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Compressed COLLADA Digital Asset Exchange"
 SectionEnd
 
 Section /o "Open GCODE files with Cura"
-    ${RegisterExtension} "$INSTDIR\Cura.exe" ".gcode" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.gcode.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "G-code toolpath"
-    ${RegisterExtension} "$INSTDIR\Cura.exe" ".g"     "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.g.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@"     "G-code toolpath"
+    ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".gcode" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.gcode.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "G-code toolpath"
+    ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".g"     "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.g.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@"     "G-code toolpath"
 SectionEnd
 
 ;--------------------------------
@@ -932,8 +932,8 @@ Section "Uninstall"
   ${UnRegisterExtension} ".g"     "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.g.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@"
 
   ;Remove executable from MuiCache
-  DeleteRegKey HKCR "Local Settings\Software\Microsoft\Windows\Shell\MuiCache\$INSTDIR\Cura.exe.ApplicationCompany"
-  DeleteRegKey HKCR "Local Settings\Software\Microsoft\Windows\Shell\MuiCache\$INSTDIR\Cura.exe.FriendlyAppName"
+  DeleteRegKey HKCR "Local Settings\Software\Microsoft\Windows\Shell\MuiCache\$INSTDIR\CuraLE.exe.ApplicationCompany"
+  DeleteRegKey HKCR "Local Settings\Software\Microsoft\Windows\Shell\MuiCache\$INSTDIR\CuraLE.exe.FriendlyAppName"
 
   ;Remove the uninstaller itself.
   Delete "$INSTDIR\Uninstall.exe"
@@ -1061,30 +1061,30 @@ Function .onInit
   !insertmacro uninstallVersion "Cura 2.6" "Cura 2.6" "26"
   !insertmacro uninstallVersion "Cura 2.7" "Cura 2.7" "27"
   !insertmacro uninstallVersion "Cura 3.0" "Cura 3.0" "30"
-  !insertmacro uninstallVersion "Ultimaker Cura 3.0" "Ultimaker Cura 3.0" "U30" ; Name change during 3.0 release
-  !insertmacro uninstallVersion "Ultimaker Cura 3.1" "Ultimaker Cura 3.1" "U31"
-  !insertmacro uninstallVersion "Ultimaker Cura 3.2" "Ultimaker Cura 3.2" "U32"
-  !insertmacro uninstallVersion "Ultimaker Cura 3.3" "Ultimaker Cura 3.3" "U33"
-  !insertmacro uninstallVersion "Ultimaker Cura 3.4" "Ultimaker Cura 3.4" "U34"
-  !insertmacro uninstallVersion "Ultimaker Cura 3.5" "Ultimaker Cura 3.5" "U35"
-  !insertmacro uninstallVersion "Ultimaker Cura 3.6" "Ultimaker Cura 3.6" "U36"
-  !insertmacro uninstallVersion "Ultimaker Cura 4.0" "Ultimaker Cura 4.0" "U40"
-  !insertmacro uninstallVersion "Ultimaker Cura 4.1" "Ultimaker Cura 4.1" "U41"
-  !insertmacro uninstallVersion "Ultimaker Cura 4.2" "Ultimaker Cura 4.2" "U42"
-  !insertmacro uninstallVersion "Ultimaker Cura 4.3" "Ultimaker Cura 4.3" "U43"
-  !insertmacro uninstallVersion "Ultimaker Cura 4.4" "Ultimaker Cura 4.4" "U44"
-  !insertmacro uninstallVersion "Ultimaker Cura 4.5" "Ultimaker Cura 4.5" "U45"
-  !insertmacro uninstallVersion "Ultimaker Cura 4.6" "Ultimaker Cura 4.6" "U46"
-  !insertmacro uninstallVersion "Ultimaker Cura 4.7" "Ultimaker Cura 4.7" "U47"
-  !insertmacro uninstallVersion "Ultimaker Cura 4.8.0" "Ultimaker Cura 4.8.0" "U480"
-  !insertmacro uninstallVersion "Ultimaker Cura 4.9.0" "Ultimaker Cura 4.9.0" "U490"
-  !insertmacro uninstallVersion "Ultimaker Cura 4.9.1" "Ultimaker Cura 4.9.1" "U491"
-  !insertmacro uninstallVersion "Ultimaker Cura 4.10.0" "Ultimaker Cura 4.10.0" "U410"
-  !insertmacro uninstallVersion "Ultimaker Cura 4.11.0" "Ultimaker Cura 4.11.0" "U411"
-  !insertmacro uninstallVersion "Ultimaker Cura 4.12.0" "Ultimaker Cura 4.12.0" "U412"
-  !insertmacro uninstallVersion "Ultimaker Cura 4.12.1" "Ultimaker Cura 4.12.1" "U4121"
-  !insertmacro uninstallVersion "Ultimaker Cura 4.13.0" "Ultimaker Cura 4.13.0" "U413"
-  !insertmacro uninstallVersion "Ultimaker Cura @CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@.@CPACK_PACKAGE_VERSION_PATCH@" "@CPACK_PACKAGE_INSTALL_REGISTRY_KEY@" "latest"
+  !insertmacro uninstallVersion "Cura 3.0" "Cura 3.0" "U30" ; Name change during 3.0 release
+  !insertmacro uninstallVersion "Cura 3.1" "Cura 3.1" "U31"
+  !insertmacro uninstallVersion "Cura 3.2" "Cura 3.2" "U32"
+  !insertmacro uninstallVersion "Cura 3.3" "Cura 3.3" "U33"
+  !insertmacro uninstallVersion "Cura 3.4" "Cura 3.4" "U34"
+  !insertmacro uninstallVersion "Cura 3.5" "Cura 3.5" "U35"
+  !insertmacro uninstallVersion "Cura 3.6" "Cura 3.6" "U36"
+  !insertmacro uninstallVersion "Cura 4.0" "Cura 4.0" "U40"
+  !insertmacro uninstallVersion "Cura 4.1" "Cura 4.1" "U41"
+  !insertmacro uninstallVersion "Cura 4.2" "Cura 4.2" "U42"
+  !insertmacro uninstallVersion "Cura 4.3" "Cura 4.3" "U43"
+  !insertmacro uninstallVersion "Cura 4.4" "Cura 4.4" "U44"
+  !insertmacro uninstallVersion "Cura 4.5" "Cura 4.5" "U45"
+  !insertmacro uninstallVersion "Cura 4.6" "Cura 4.6" "U46"
+  !insertmacro uninstallVersion "Cura 4.7" "Cura 4.7" "U47"
+  !insertmacro uninstallVersion "Cura 4.8.0" "Cura 4.8.0" "U480"
+  !insertmacro uninstallVersion "Cura 4.9.0" "Cura 4.9.0" "U490"
+  !insertmacro uninstallVersion "Cura 4.9.1" "Cura 4.9.1" "U491"
+  !insertmacro uninstallVersion "Cura 4.10.0" "Cura 4.10.0" "U410"
+  !insertmacro uninstallVersion "Cura 4.11.0" "Cura 4.11.0" "U411"
+  !insertmacro uninstallVersion "Cura 4.12.0" "Cura 4.12.0" "U412"
+  !insertmacro uninstallVersion "Cura 4.12.1" "Cura 4.12.1" "U4121"
+  !insertmacro uninstallVersion "Cura 4.13.0" "Cura 4.13.0" "U413"
+  !insertmacro uninstallVersion "Cura @CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@.@CPACK_PACKAGE_VERSION_PATCH@" "@CPACK_PACKAGE_INSTALL_REGISTRY_KEY@" "latest"
 inst:
 
   ; Reads components status for registry

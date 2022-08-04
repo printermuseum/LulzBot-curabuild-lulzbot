@@ -24,7 +24,7 @@ endif()
 string(REPLACE " " "_" CPACK_FILE_NAME_NO_SPACES "${CPACK_PACKAGE_NAME}")
 
 set(CPACK_PACKAGE_VENDOR "FAME3D, LLC.")
-set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/Ultimaker/Cura")
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://gitlab.com/lulzbot3d/cura-le/cura-lulzbot")
 
 # MSI only supports version format like "x.x.x.x" where x is an integer from 0 to 65534
 set(CPACK_PACKAGE_VERSION_MAJOR ${CURA_VERSION_MAJOR})
@@ -44,7 +44,7 @@ endif()
 
 set(CPACK_PACKAGE_ICON "${CMAKE_SOURCE_DIR}/packaging/cura.ico")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Cura LulzBot Edition - 3D Printing Software")
-set(CPACK_PACKAGE_CONTACT "Ruben Dulek <r.dulek@ultimaker.com>")
+set(CPACK_PACKAGE_CONTACT "LulzBot IT <it@lulzbot.com>")
 set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_SOURCE_DIR}/packaging/cura_license.txt")
 
 # Differentiate between a normal Cura installation and that of a different build type

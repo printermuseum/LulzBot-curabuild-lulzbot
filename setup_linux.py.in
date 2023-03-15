@@ -118,16 +118,16 @@ build_options = {
 base = "Win32GUI" if sys.platform == "win32" else None
 
 executables = [
-    Executable(os.path.join("@EXTERNALPROJECT_INSTALL_PREFIX@", "bin", "cura-lulzbot"), base = base)
+    Executable(os.path.join("@EXTERNALPROJECT_INSTALL_PREFIX@", "bin", "cura"), base = base)
 ]
 
 setup(
-    name = "cura-lulzbot",
+    name = "Cura LulzBot Edition",
     version = "@CURA_MAJOR_VERSION@.@CURA_MINOR_VERSION@.@CURA_PATCH_VERSION@",
-    author = "Lulzbot",
+    author = "Fargo Additive Manufacturing Equipment 3D, LLC",
     url="http://www.lulzbot.com/cura",
     description = "3D Slicer Software",
-    license="GNU AFFERO GENERAL PUBLIC LICENSE (AGPL)",
+    license="GNU LESSER GENERAL PUBLIC LICENSE (LGPL)",
 
     options = { "build_exe": build_options },
     executables = executables

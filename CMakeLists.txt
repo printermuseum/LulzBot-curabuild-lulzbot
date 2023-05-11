@@ -45,7 +45,7 @@ endmacro()
 string_option(MINIMUM_PYTHON_VERSION "Minimum Python Version" "3.5.0")
 string_option(ARCUS_URL "Arcus Git Url" "https://gitlab.com/lulzbot3d/cura-le/libarcus.git")
 string_option(SAVITAR_URL "Savitar Git Url" "https://gitlab.com/lulzbot3d/cura-le/libsavitar.git")
-string_option(CURA_URL "Cura Git Url" "https://gitlab.com/lulzbot3d/cura-le/curale_sidekick.git")
+string_option(CURA_URL "Cura Git Url" "https://gitlab.com/lulzbot3d/cura-le/cura-lulzbot.git")
 string_option(CURAENGINE_URL "CuraEngine Git Url" "https://gitlab.com/lulzbot3d/cura-le/cura-engine-le.git")
 string_option(URANIUM_URL "Uranium Git Url" "https://gitlab.com/lulzbot3d/cura-le/uranium.git")
 string_option(CURA_BINARY_URL "Binary Data Url" "https://gitlab.com/lulzbot3d/cura-le/cura-binary-data.git")
@@ -104,7 +104,7 @@ elseif(BUILD_OS_OSX)
 	set(BUILD_TYPING OFF)
 endif()
 
-set(TAG_OR_BRANCH "master" CACHE STRING "The name of the tag or branch to build")
+set(TAG_OR_BRANCH "3.6" CACHE STRING "The name of the tag or branch to build")
 set(CURA_TEST_BRANCH "3.6.24" CACHE SRING "The name of the cura test branch")
 
 set(SAVITAR_TAG_OR_BRANCH ${TAG_OR_BRANCH} CACHE STRING "The name of the Savitar tag or branch to build")
@@ -144,7 +144,7 @@ unset(CURA_PATCH_VERSION CACHE)
 if(DEFINED ENV{CURA_PATCH_VERSION})
     set(CURA_PATCH_VERSION $ENV{CURA_PATCH_VERSION} CACHE STRING "Cura Patch Version" FORCE)
 else()
-    set(CURA_PATCH_VERSION "37" CACHE STRING "Cura Patch Version")
+    set(CURA_PATCH_VERSION "39" CACHE STRING "Cura Patch Version")
 endif()
 unset(CURA_EXTRA_VERSION CACHE)
 if(DEFINED ENV{CURA_EXTRA_VERSION})
@@ -1242,7 +1242,7 @@ if(BUILD_OS_OSX)
         CONFIGURE_COMMAND ""
         # BUILD_COMMAND ${PYTHON_EXECUTABLE} setup.py build
         BUILD_COMMAND ""
-        INSTALL_COMMAND ${PYTHON_EXECUTABLE} -m pip install --no-binary :all: py2app==0.12 COMMAND patch /Library/Frameworks/Python.framework/Versions/3.5/lib/python3.5/site-packages/py2app/recipes/sip.py ${CMAKE_BINARY_DIR}/../py2app.patch
+        INSTALL_COMMAND ${PYTHON_EXECUTABLE} -m pip install --no-binary :all: py2app==0.12 # COMMAND patch /Library/Frameworks/Python.framework/Versions/3.5/lib/python3.5/site-packages/py2app/recipes/sip.py ${CMAKE_BINARY_DIR}/../py2app.patch
         COMMENT "Building py2app"
         BUILD_IN_SOURCE 1
     )

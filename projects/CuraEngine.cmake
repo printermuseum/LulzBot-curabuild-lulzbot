@@ -5,7 +5,7 @@ set(cmake_generator "${CMAKE_GENERATOR}")
 if(BUILD_OS_WINDOWS)
     set(extra_cmake_args -DArcus_DIR=${CMAKE_PREFIX_PATH}/lib-mingw/cmake/Arcus
                          -DCMAKE_LIBRARY_PATH=${CMAKE_PREFIX_PATH}/lib-mingw)
-    set(cmake_generator "MinGW Makefiles")
+    set(cmake_generator "NMake Makefiles")
 elseif (BUILD_OS_OSX)
     if (CMAKE_OSX_DEPLOYMENT_TARGET)
         list(APPEND extra_cmake_args

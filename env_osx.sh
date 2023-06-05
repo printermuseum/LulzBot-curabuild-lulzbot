@@ -5,6 +5,8 @@
 #  - CURA_OSX_SDK_VERSION   : The OSX SDK version to use for compiling
 #
 
+export CURA_TARGET_OSX_VERSION=11.0
+export CURA_OSX_SDK_VERSION=11.0
 
 # (Optional) Minimum OSX version for deployment
 if [ -n "${CURA_TARGET_OSX_VERSION}" ]; then

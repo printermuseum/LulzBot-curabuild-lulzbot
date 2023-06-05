@@ -98,20 +98,20 @@ build_options = {
 bdist_mac_options = {
     "iconfile": "@CMAKE_SOURCE_DIR@/packaging/cura.icns",
     "custom_info_plist": "@CMAKE_BINARY_DIR@/Info.plist",
-    "bundle_name": "Ultimaker Cura"
+    "bundle_name": "Cura LulzBot Edition"
 }
 
 executables = [
-    Executable("@EXTERNALPROJECT_INSTALL_PREFIX@/bin/cura_app.py", targetName = "cura")
+    Executable("@EXTERNALPROJECT_INSTALL_PREFIX@/bin/cura_app.py", targetName = "curale")
 ]
 
 setup(
-    name = "Ultimaker Cura",
+    name = "Cura LulzBot Edition",
     version = "@CURA_VERSION_MAJOR@.@CURA_VERSION_MINOR@.@CURA_VERSION_PATCH@",
-    description = "3D Printing Software",
-    author = "Ultimaker B.V.",
-    url = "http://software.ultimaker.com/",
-    license = "GNU LESSER GENERAL PUBLIC LICENSE (LGPL)",
+    author = "Fargo Additive Machinery Equipment 3D, LLC",
+    url="https://lulzbot.com/support/cura",
+    description = "3D Slicer Software",
+    license="GNU LESSER GENERAL PUBLIC LICENSE (LGPL)",
 
     options = {"build_exe": build_options, "bdist_mac": bdist_mac_options },
     executables = executables

@@ -1,5 +1,7 @@
 # cura-build
 
+## Note: This repo is used for building Cura LulzBot Edition, but the README has not be altered much from what was used by Ultimaker. Some information in this README may currently be outdated.
+
 This repository contains build scripts used to build Cura and all dependencies from scratch.
 
 The build has a number of dependencies. Ideally, these dependencies should be installed by the
@@ -83,6 +85,8 @@ cd build
 cmake ..
 make package
 ```
+
+Note: `cmake -DPython3_EXECUTABLE=/Users/lulzbotit/CuraDev/environment/bin/python3 .. ` may be a better command
 
 To debug Cura.app, you need the Console open (```open -a Console```) to see stdout and stderr.  You can filter the visible events to "Cura" in the Console Search bar.
 

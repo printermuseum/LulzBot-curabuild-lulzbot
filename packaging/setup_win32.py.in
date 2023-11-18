@@ -63,19 +63,29 @@ def load_scipy(finder, module):
 hooks.load_scipy = load_scipy
 
 # Trimesh data files
+# Maintainer of trimesh really messed this up for me, unfortunately....
+# If these changes don't fix it I may have to revert versions for Windows.
 trimesh_resources_path = os.path.join(os.path.dirname(trimesh.__file__), "resources")
+trimesh_templates_path = os.path.join(os.path.dirname(trimesh.__file__), "resources", "templates")
 trimesh_resources_required_files = [
-    "blender.py.template",
-    "collada.dae.template",
-    "dxf.json.template",
-    "ply.template",
-    "svg.xml.template",
+    # "blender.py.template",
+    # "collada.dae.template",
+    # "svg.xml.template",
     "units_to_inches.json",
-    "viewer.html.template",
-    "yafaray.xml.template",
+    # "yafaray.xml.template",
+]
+trimesh_templates_required_files = [
+    "base.svg",
+    "blender_boolean.py.tmpl",
+    "dxf.json",
+    "ply.json",
+    "viewer.zip",
 ]
 for file_name in trimesh_resources_required_files:
     item = (os.path.join(trimesh_resources_path, file_name), os.path.join("trimesh", "resources", file_name))
+    zip_includes.append(item)
+for file_name in trimesh_templates_required_files:
+    item = (os.path.join(trimesh_templates_path, file_name), os.path.join("trimesh", "resources", "templates", file_name))
     zip_includes.append(item)
 
 def load_pyqt5_qtquick(finder, module):

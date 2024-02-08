@@ -47,7 +47,7 @@ GetFromEnvironmentOrCache(CURABINARYDATA_BRANCH_OR_TAG "main" STRING "The name o
 GetFromEnvironmentOrCache(CURAENGINE_BRANCH_OR_TAG "main" STRING "The name of the tag or branch to build for CuraEngine")
 GetFromEnvironmentOrCache(URANIUM_BRANCH_OR_TAG "main" STRING "The name of the tag or branch to build for Uranium")
 if(CURA_BUILDTYPE STREQUAL "experimental")
-    GetFromEnvironmentOrCache(CURA_BRANCH_OR_TAG "main-dev" STRING "The name of the tag or branch to build for Cura")
+    GetFromEnvironmentOrCache(CURA_BRANCH_OR_TAG "main-experimental" STRING "The name of the tag or branch to build for Cura")
 else()
     GetFromEnvironmentOrCache(CURA_BRANCH_OR_TAG "main" STRING "The name of the tag or branch to build for Cura")
 endif()
@@ -62,7 +62,7 @@ GetFromEnvironmentOrCache(EXTRA_REPOSITORIES "" STRING "Extra repositories to in
 GetFromEnvironmentOrCache(CURA_VERSION_MAJOR "4" STRING "Cura Major Version")
 GetFromEnvironmentOrCache(CURA_VERSION_MINOR "13" STRING "Cura Minor Version")
 GetFromEnvironmentOrCache(CURA_VERSION_PATCH "5" STRING "Cura Patch Version")
-GetFromEnvironmentOrCache(CURA_VERSION_EXTRA "exp-v2" STRING "Cura Extra Version Information")
+GetFromEnvironmentOrCache(CURA_VERSION_EXTRA "exp-v3" STRING "Cura Extra Version Information")
 
 GetFromEnvironmentOrCache(CURA_EXTRA_PROJECTS_DIR "" STRING "Directory where extra projects to build are located.")
 

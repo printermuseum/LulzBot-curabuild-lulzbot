@@ -22,7 +22,7 @@ include(SetProjectDependencies)
 option(BUILD_PACKAGE "Create a package with the build of Cura" ON)
 option(SIGN_PACKAGE "Perform signing of the created package. Implies BUILD_PACKAGE" OFF)
 
-set(CURA_BUILDTYPE          "experimental" CACHE STRING "Build type of Cura, eg. 'testing'")
+set(CURA_BUILDTYPE          "" CACHE STRING "Build type of Cura, eg. 'testing'")
 set(CURA_NO_INSTALL_PLUGINS "" CACHE STRING "A list of plugins to exclude from installation, should be separated by ';'.")
 set(CURA_MSI_PRODUCT_GUID   "" CACHE STRING "The Product GUID for Cura MSI")
 set(CURA_MSI_UPGRADE_GUID   "" CACHE STRING "The Upgrade GUID for Cura MSI")
@@ -43,13 +43,15 @@ endif()
 
 set(EXTERNALPROJECT_INSTALL_PREFIX ${CMAKE_BINARY_DIR}/inst)
 
-GetFromEnvironmentOrCache(CURABINARYDATA_BRANCH_OR_TAG "main" STRING "The name of the tag or branch to build for cura-binary-data")
 GetFromEnvironmentOrCache(CURAENGINE_BRANCH_OR_TAG "main" STRING "The name of the tag or branch to build for CuraEngine")
-GetFromEnvironmentOrCache(URANIUM_BRANCH_OR_TAG "main" STRING "The name of the tag or branch to build for Uranium")
 if(CURA_BUILDTYPE STREQUAL "experimental")
+    GetFromEnvironmentOrCache(CURABINARYDATA_BRANCH_OR_TAG "main-experimental" STRING "The name of the tag or branch to build for cura-binary-data")
     GetFromEnvironmentOrCache(CURA_BRANCH_OR_TAG "main-experimental" STRING "The name of the tag or branch to build for Cura")
+    GetFromEnvironmentOrCache(URANIUM_BRANCH_OR_TAG "main-experimental" STRING "The name of the tag or branch to build for Uranium")
 else()
+    GetFromEnvironmentOrCache(CURABINARYDATA_BRANCH_OR_TAG "main" STRING "The name of the tag or branch to build for cura-binary-data")
     GetFromEnvironmentOrCache(CURA_BRANCH_OR_TAG "main" STRING "The name of the tag or branch to build for Cura")
+    GetFromEnvironmentOrCache(URANIUM_BRANCH_OR_TAG "main" STRING "The name of the tag or branch to build for Uranium")
 endif()
 
 GetFromEnvironmentOrCache(LIBCHARON_BRANCH_OR_TAG "main" STRING "The name of the tag or branch to build for libCharon")
@@ -62,7 +64,7 @@ GetFromEnvironmentOrCache(EXTRA_REPOSITORIES "" STRING "Extra repositories to in
 GetFromEnvironmentOrCache(CURA_VERSION_MAJOR "4" STRING "Cura Major Version")
 GetFromEnvironmentOrCache(CURA_VERSION_MINOR "13" STRING "Cura Minor Version")
 GetFromEnvironmentOrCache(CURA_VERSION_PATCH "5" STRING "Cura Patch Version")
-GetFromEnvironmentOrCache(CURA_VERSION_EXTRA "exp-v3" STRING "Cura Extra Version Information")
+GetFromEnvironmentOrCache(CURA_VERSION_EXTRA "" STRING "Cura Extra Version Information")
 
 GetFromEnvironmentOrCache(CURA_EXTRA_PROJECTS_DIR "" STRING "Directory where extra projects to build are located.")
 

@@ -16,11 +16,7 @@ endif()
 # CPack Common Settings
 # ========================================
 
-if(CURA_BUILDTYPE STREQUAL "")
-    set(CPACK_PACKAGE_NAME "Cura LulzBot Edition")
-else()
-    set(CPACK_PACKAGE_NAME "Cura LulzBot Edition ${CURA_BUILDTYPE}")
-endif()
+set(CPACK_PACKAGE_NAME "Cura LulzBot Edition")
 string(REPLACE " " "_" CPACK_FILE_NAME_NO_SPACES "${CPACK_PACKAGE_NAME}")
 
 set(CPACK_PACKAGE_VENDOR "Fargo Additive Manufacturing Equipment 3D, LLC.")
@@ -47,15 +43,15 @@ set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Cura LulzBot Edition - 3D Printing Softwa
 set(CPACK_PACKAGE_CONTACT "LulzBot IT <it@lulzbot.com>")
 set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_SOURCE_DIR}/packaging/cura_license.txt")
 
-# Differentiate between a normal Cura installation and that of a different build type
+# Differentiate between a normal Cura LE installation and that of a different build type
 if(CURA_BUILDTYPE STREQUAL "")
-    set(CPACK_CREATE_DESKTOP_LINKS Cura "Cura LulzBot Edition ${CURA_FULL_VERSION}")
-    set(CPACK_PACKAGE_EXECUTABLES Cura "Cura LulzBot Edition ${CURA_FULL_VERSION}")
-    set(CPACK_PACKAGE_INSTALL_DIRECTORY "Cura LulzBot Edition ${CURA_FULL_VERSION}")
+    set(CPACK_CREATE_DESKTOP_LINKS CuraLE "CuraLE ${CURA_FULL_VERSION}")
+    set(CPACK_PACKAGE_EXECUTABLES CuraLE "CuraLE ${CURA_FULL_VERSION}")
+    set(CPACK_PACKAGE_INSTALL_DIRECTORY "CuraLE ${CURA_FULL_VERSION}")
 else()
-    set(CPACK_CREATE_DESKTOP_LINKS Cura "Cura LulzBot Edition ${CURA_BUILDTYPE} ${CURA_FULL_VERSION}")
-    set(CPACK_PACKAGE_EXECUTABLES Cura "Cura LulzBot Edition ${CURA_BUILDTYPE} ${CURA_FULL_VERSION}")
-    set(CPACK_PACKAGE_INSTALL_DIRECTORY "Cura LulzBot Edition ${CURA_BUILDTYPE} ${CURA_FULL_VERSION}")
+    set(CPACK_CREATE_DESKTOP_LINKS CuraLE "CuraLE ${CURA_BUILDTYPE} ${CURA_FULL_VERSION}")
+    set(CPACK_PACKAGE_EXECUTABLES CuraLE "CuraLE ${CURA_BUILDTYPE} ${CURA_FULL_VERSION}")
+    set(CPACK_PACKAGE_INSTALL_DIRECTORY "CuraLE ${CURA_BUILDTYPE} ${CURA_FULL_VERSION}")
 endif()
 
 # Use processor name

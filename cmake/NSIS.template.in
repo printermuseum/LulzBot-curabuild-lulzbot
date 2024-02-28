@@ -542,51 +542,51 @@ FunctionEnd
 
 !include "FileAssociation.nsh"
 
-Section /o "Open 3MF files with Cura"
+Section /o "Open 3MF files with Cura LE"
     ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".3mf" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "3D Manufacturing Format"
 SectionEnd
 
-Section /o "Open AMF files with Cura"
+Section /o "Open AMF files with Cura LE"
     ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".amf" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Additive Manufacturing Format"
 SectionEnd
 
-Section /o "Open CTM files with Cura"
+Section /o "Open CTM files with Cura LE"
     ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".ctm" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Open Compressed Triangle Mesh"
 SectionEnd
 
-Section /o "Open DAE files with Cura"
+Section /o "Open DAE files with Cura LE"
     ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".dae" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "COLLADA Digital Asset Exchange"
 SectionEnd
 
-Section /o "Open GLB files with Cura"
+Section /o "Open GLB files with Cura LE"
     ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".glb" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "glTF Binary"
 SectionEnd
 
-Section /o "Open glTF files with Cura"
+Section /o "Open glTF files with Cura LE"
     ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".gltf" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "glTF Embedded JSON"
 SectionEnd
 
-Section /o "Open OBJ files with Cura"
+Section /o "Open OBJ files with Cura LE"
     ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".obj" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.obj.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Wavefront OBJ"
 SectionEnd
 
-Section /o "Open PLY files with Cura"
+Section /o "Open PLY files with Cura LE"
     ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".ply" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.ply.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Stanford Triangle Format"
 SectionEnd
 
-Section "Open STL files with Cura"
+Section "Open STL files with Cura LE"
     ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".stl" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.stl.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Stereolithography Mesh"
 SectionEnd
 
-Section /o "Open X3D files with Cura"
+Section /o "Open X3D files with Cura LE"
     ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".x3d" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.x3d.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "XML-based 3D model"
 SectionEnd
 
-Section /o "Open ZAE files with Cura"
+Section /o "Open ZAE files with Cura LE"
     ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".zae" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.3mf.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "Compressed COLLADA Digital Asset Exchange"
 SectionEnd
 
-Section /o "Open GCODE files with Cura"
+Section /o "Open GCODE files with Cura LE"
     ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".gcode" "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.gcode.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "G-code toolpath"
     ${RegisterExtension} "$INSTDIR\CuraLE.exe" ".g"     "@CPACK_PACKAGE_NAME_NO_WHITESPACES@.g.@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@"     "G-code toolpath"
 SectionEnd
@@ -886,8 +886,8 @@ Section "Uninstall"
   IfSilent +6
   MessageBox MB_YESNO "Do you want to remove all your configuration files?" IDYES remove_user_dir_yes IDNO remove_user_dir_no
   remove_user_dir_yes:
-    RMDir /r "$UserAppDataDir\cura\$CuraVersionDir"
-    RMDir /r "$UserLocalAppDataDir\cura\$CuraVersionDir"
+    RMDir /r "$UserAppDataDir\CuraLE\$CuraVersionDir"
+    RMDir /r "$UserLocalAppDataDir\CuraLE\$CuraVersionDir"
   remove_user_dir_no:
 
   ReadRegStr $START_MENU SHCTX \
@@ -1084,7 +1084,7 @@ Function .onInit
   !insertmacro uninstallVersion "Cura 4.12.0" "Cura 4.12.0" "U412"
   !insertmacro uninstallVersion "Cura 4.12.1" "Cura 4.12.1" "U4121"
   !insertmacro uninstallVersion "Cura 4.13.0" "Cura 4.13.0" "U413"
-  !insertmacro uninstallVersion "Cura @CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@.@CPACK_PACKAGE_VERSION_PATCH@" "@CPACK_PACKAGE_INSTALL_REGISTRY_KEY@" "latest"
+  !insertmacro uninstallVersion "Cura LE @CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@" "@CPACK_PACKAGE_INSTALL_REGISTRY_KEY@" "latest"
 inst:
 
   ; Reads components status for registry

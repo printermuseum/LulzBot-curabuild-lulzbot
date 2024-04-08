@@ -68,7 +68,7 @@ GetFromEnvironmentOrCache(EXTRA_REPOSITORIES "" STRING "Extra repositories to in
 GetFromEnvironmentOrCache(CURA_VERSION_MAJOR "4" STRING "Cura Major Version")
 GetFromEnvironmentOrCache(CURA_VERSION_MINOR "13" STRING "Cura Minor Version")
 GetFromEnvironmentOrCache(CURA_VERSION_PATCH "9" STRING "Cura Patch Version")
-GetFromEnvironmentOrCache(CURA_VERSION_EXTRA "INTERNAL_do_not_distribute" STRING "Cura Extra Version Information")
+GetFromEnvironmentOrCache(CURA_VERSION_EXTRA "for-internal-use" STRING "Cura Extra Version Information")
 
 GetFromEnvironmentOrCache(CURA_EXTRA_PROJECTS_DIR "" STRING "Directory where extra projects to build are located.")
 

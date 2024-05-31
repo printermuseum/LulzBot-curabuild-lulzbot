@@ -30,7 +30,7 @@ set(CPACK_PACKAGE_VERSION_PATCH ${CURA_VERSION_PATCH})
 # Use full version x.x.x string in install directory for both installers,
 # so that IT can easily automatically upgrade to a newer patch version,
 # but also uninstall only the desired EXE installation. Also differentiate
-# betweem build types
+# between build types
 set(CURA_FULL_VERSION "${CURA_VERSION_MAJOR}.${CURA_VERSION_MINOR}.${CURA_VERSION_PATCH}")
 set(CURA_MAJOR_MINOR "${CURA_VERSION_MAJOR}.${CURA_VERSION_MINOR}")
 if(CURA_BUILDTYPE STREQUAL "")
@@ -47,7 +47,7 @@ set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_SOURCE_DIR}/packaging/cura_license.txt"
 # Differentiate between a normal Cura LE installation and that of a different build type
 if(CURA_BUILDTYPE STREQUAL "")
     set(CPACK_CREATE_DESKTOP_LINKS CuraLE "CuraLE ${CURA_MAJOR_MINOR}")
-    set(CPACK_PACKAGE_EXECUTABLES CuraLE "CuraLE ${CURA_MAJOR_MINORN}")
+    set(CPACK_PACKAGE_EXECUTABLES CuraLE "CuraLE ${CURA_MAJOR_MINOR}")
     set(CPACK_PACKAGE_INSTALL_DIRECTORY "CuraLE ${CURA_MAJOR_MINOR}")
 else()
     set(CPACK_CREATE_DESKTOP_LINKS CuraLE "CuraLE ${CURA_MAJOR_MINOR} ${CURA_BUILDTYPE}")

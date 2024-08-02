@@ -884,14 +884,23 @@ FunctionEnd
 Section "Uninstall"
   Var /GLOBAL CuraVersionDir
   Var /GLOBAL CuraVersionIsExperimental
+  Var /GLOBAL CuraVersionIsInternal
+  ; Determine if Experimental
   push "@CPACK_NSIS_PACKAGE_NAME@"
   push "Experimental"
   call un.StrStr
   pop $CuraVersionIsExperimental
-  ${If} $CuraVersionIsExperimental == ""
-    StrCpy $CuraVersionDir "@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@"
-  ${Else}
+  ; Determine if Internal
+  push "@CPACK_NSIS_PACKAGE_NAME@"
+  push "Internal"
+  call un.StrStr
+  pop $CuraVersionIsInternal
+  ${IfNot} $CuraVersionIsExperimental == ""
     StrCpy $CuraVersionDir "Experimental"
+  ${ElseIfNot} $CuraVersionIsInternal == ""
+    StrCpy $CuraVersionDir "Internal"
+  ${Else}
+    StrCpy $CuraVersionDir "@CPACK_PACKAGE_VERSION_MAJOR@.@CPACK_PACKAGE_VERSION_MINOR@"
   ${EndIf}
   IfSilent +6
   MessageBox MB_YESNO "Do you want to remove all your configuration files?" IDYES remove_user_dir_yes IDNO remove_user_dir_no

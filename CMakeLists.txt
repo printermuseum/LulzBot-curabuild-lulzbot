@@ -22,7 +22,7 @@ include(SetProjectDependencies)
 option(BUILD_PACKAGE "Create a package with the build of Cura" ON)
 option(SIGN_PACKAGE "Perform signing of the created package. Implies BUILD_PACKAGE" OFF)
 
-set(CURA_BUILDTYPE          "Experimental" CACHE STRING "Build type of Cura, eg. 'testing'")
+set(CURA_BUILDTYPE          "Internal" CACHE STRING "Build type of Cura, eg. 'testing'")
 set(CURA_NO_INSTALL_PLUGINS "" CACHE STRING "A list of plugins to exclude from installation, should be separated by ';'.")
 set(CURA_MSI_PRODUCT_GUID   "" CACHE STRING "The Product GUID for Cura MSI")
 set(CURA_MSI_UPGRADE_GUID   "" CACHE STRING "The Upgrade GUID for Cura MSI")
@@ -69,8 +69,8 @@ GetFromEnvironmentOrCache(EXTRA_REPOSITORIES "" STRING "Extra repositories to in
 # Create the version-related variables
 GetFromEnvironmentOrCache(CURA_VERSION_MAJOR "4" STRING "Cura Major Version")
 GetFromEnvironmentOrCache(CURA_VERSION_MINOR "13" STRING "Cura Minor Version")
-GetFromEnvironmentOrCache(CURA_VERSION_PATCH "12" STRING "Cura Patch Version")
-GetFromEnvironmentOrCache(CURA_VERSION_EXTRA "Exp-V5" STRING "Cura Extra Version Information")
+GetFromEnvironmentOrCache(CURA_VERSION_PATCH "15" STRING "Cura Patch Version")
+GetFromEnvironmentOrCache(CURA_VERSION_EXTRA "Internal-V1" STRING "Cura Extra Version Information")
 
 GetFromEnvironmentOrCache(CURA_EXTRA_PROJECTS_DIR "" STRING "Directory where extra projects to build are located.")
 
